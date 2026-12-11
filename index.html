@@ -2046,7 +2046,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
   <div class="core" data-drag="core"><div class="qeyebrow">PORTFOLIO · 2026</div>
     <h1 id="name" style="transform: translateY(3.99px) !important;">赵怡鹏</h1><div class="qline"></div>
-    <div class="hint">把鼠标放在名字上</div>
+    <div class="hint">点击名字</div>
   </div>
 
   <button class="node n1" data-p="works" data-drag="n1"><span class="idx">01</span><span class="k">作品</span><span class="v">四类 · 八条成片</span></button>
@@ -2118,7 +2118,7 @@ const core = document.querySelector('.core');
 const TOUCH = window.matchMedia('(hover: none)').matches;
 if (TOUCH) {
   const h0 = document.querySelector('.hint');
-  if (h0) h0.textContent = '轻触名字展开';
+  if (h0) h0.textContent = '轻触名字';
 }
 
 /* ── 鼠标移到名字上展开；离开超过 10 秒收回 ── */
@@ -2130,13 +2130,13 @@ function wake() {
   if (!body.classList.contains('awake')) {
     body.classList.add('awake');
     const h = document.querySelector('.hint');
-    if (h) h.textContent = '点四周的入口';
+    if (h) h.textContent = document.body.classList.contains('nodes-on') ? '点四周的入口' : '点击名字';
   }
 }
 function sleepNow() {
   body.classList.remove('awake');
   const h = document.querySelector('.hint');
-  if (h) h.textContent = '把鼠标放在名字上';
+  if (h) h.textContent = '点击名字';
 }
 /* 每 400ms 检查一次：醒着、鼠标不在附近、且已过 10 秒 → 收回 */
 setInterval(() => {
@@ -3120,8 +3120,13 @@ html.ink #dflyLayer{display:block}
     if(bypass){bypass=false;return;}
     if(!live()||isOpen()) return;
     e.preventDefault(); e.stopPropagation();
+    /* 入口已经亮着（刚点过名字）→ 跳过“绕名”排队，直接进入落定流程 */
+    if(node && document.body.classList.contains('nodes-on')){
+      if(window.__nodes) window.__nodes.hide();
+      S.mode='cursor'; S.armed=true; S.chasing=false;
+    }
     if(S.mode!=='cursor'){ intent=node?{type:'node',node:node}:{type:'name'}; return; }
-    if(node) landOn(node); else orbitName();
+    if(node) landOn(node); else { orbitName(); if(window.__nodes) window.__nodes.show(); }
   },true);
 
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ S.mode='perch'; S.armed=false; } });
@@ -3277,4 +3282,41 @@ html.tech .node .v{font-size:12px !important}
   html.ink #p-pack .flow::-webkit-scrollbar-thumb{background:rgba(120,96,56,.3);border-radius:8px}
 }
 </style>
+<!-- fix20261213i -->
+<style id="fix20261213i">
+/* A. 入口只在「点了名字」之后出现 */
+html.ink body:not(.nodes-on) .node,
+html.tech body:not(.nodes-on) .node{opacity:0 !important;pointer-events:none !important}
+html.ink body.nodes-on .node,
+html.tech body.nodes-on .node{opacity:1 !important;pointer-events:auto !important}
+
+/* B. 只让透明度过渡，位置/字距一律不动（治“连跳三次”） */
+html .node{transition:opacity .32s ease !important}
+html .node .k{transition:color .25s ease !important}
+html .node .idx{transition:color .25s ease !important}
+</style>
+
+<script id="nodeson20261213">
+(function(){
+  var name=document.getElementById('name'); if(!name) return;
+  var timer=null, HOLD=6000;
+  var hintEl=document.querySelector('.hint');
+  function setHint(t){ if(hintEl) hintEl.textContent=t; }
+  function show(){
+    document.body.classList.add('nodes-on'); setHint('点四周的入口');
+    clearTimeout(timer); timer=setTimeout(hide,HOLD);
+  }
+  function hide(){
+    clearTimeout(timer);
+    if(document.body.classList.contains('nodes-on')){ document.body.classList.remove('nodes-on'); setHint('点击名字'); }
+  }
+  name.addEventListener('click',function(){ show(); });
+  document.addEventListener('click',function(e){
+    var n=e.target.closest&&e.target.closest('.node');
+    if(n) hide();
+  },true);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') hide(); });
+  window.__nodes={show:show,hide:hide};
+})();
+</script>
 </body></html>
