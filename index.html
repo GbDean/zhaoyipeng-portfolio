@@ -2924,7 +2924,7 @@ html.ink #dflyLayer{display:block}
   var R2D=180/Math.PI;
   var S={mode:'perch',armed:false,x:innerWidth*.748,y:innerHeight*.792,
          heading:-8,roll:0,speed:0,tx:innerWidth*.5,ty:innerHeight*.5,
-         tl:null,t0:0,openAt:0,onArrive:null,dropT:0};
+         tl:null,t0:0,openAt:0,onArrive:null,dropT:0,lastMove:performance.now()};
   var pending=null, intent=null, bypass=false, dot=null;
 
   function live(){return document.documentElement.classList.contains('ink') && innerWidth>900;}
@@ -3040,9 +3040,9 @@ html.ink #dflyLayer{display:block}
   }
   function toPointer(){
     var t={x:S.tx,y:S.ty}, p={x:S.x,y:S.y};
-    setDot(true);
-    makeTL(bez(p,{x:p.x,y:p.y-50},{x:t.x-40,y:t.y+40},{x:t.x,y:t.y},22),620,function(){
-      S.mode='cursor'; S.armed=true; setDot(false);
+    setDot(true); S.chasing=true;
+    makeTL(bez(p,{x:p.x,y:p.y-50},{x:t.x-40,y:t.y+40},{x:t.x,y:t.y},22),520,function(){
+      S.mode='cursor'; S.armed=true; S.chasing=false; setDot(false);
     });
   }
 
@@ -3053,10 +3053,13 @@ html.ink #dflyLayer{display:block}
 
   function loop(now){
     if(S.mode==='cursor'&&!isOpen()){
+      if(now-S.lastMove>12000){ toPerch(); }        /* 12s 没动 → 回莲叶（跟入口 10s 收起对齐） */
       var dx=S.tx-S.x, dy=S.ty-S.y, sp=Math.hypot(dx,dy);
-      if(sp>260 && S.armed){ toPointer(); return; }
-      S.speed=sp; S.x+=dx*.26; S.y+=dy*.26;
-      if(sp>1.2){
+      S.speed=sp;
+      if(sp>0.4){
+        /* 弹簧 + 限速：急甩时最多每帧 70px，既不会瞬移，也不会因为反复重启飞行而“粘”在半空 */
+        var step=Math.min(sp*.28, 70), ux=dx/sp, uy=dy/sp;
+        S.x+=ux*step; S.y+=uy*step;
         var want=Math.atan2(dy,dx)*R2D, old=S.heading;
         S.heading=angLerp(S.heading,want,.24);
         S.roll=Math.max(-1,Math.min(1,(S.heading-old)/6));
@@ -3069,6 +3072,7 @@ html.ink #dflyLayer{display:block}
         if(S.mode==='flight') S.mode='cursor';
         if(cb) cb();
       }else{
+        if(now-S.t0>6000){ S.mode='cursor'; S.chasing=false; S.tx=S.x; S.ty=S.y; }  /* 卡死兜底 */
         var i=1; while(i<tl.length&&tl[i].t<t) i++;
         var a=tl[i-1], b=tl[i]||a, f=(t-a.t)/Math.max(1,(b.t-a.t));
         S.x=a.x+(b.x-a.x)*f; S.y=a.y+(b.y-a.y)*f;
@@ -3097,13 +3101,14 @@ html.ink #dflyLayer{display:block}
   });
   document.addEventListener('mousemove',function(e){
     if(!live()) return;
-    S.tx=e.clientX; S.ty=e.clientY;
-    var now=performance.now();
+    S.tx=e.clientX; S.ty=e.clientY; S.lastMove=performance.now();
+    var now=S.lastMove;
     if(S.mode==='perch' && !isOpen() && now>armAt){ takeoff(); return; }
-    if(S.mode==='flight' && !S.armed && now-lastRetarget>130 && S.takeoffArrive){
+    if(S.mode==='flight' && (S.chasing || !S.armed) && now-lastRetarget>120){
       var d=Math.hypot(S.tx-S.x,S.ty-S.y);
       if(d>24){ lastRetarget=now;
-        makeTL(bez({x:S.x,y:S.y},{x:S.x+30,y:S.y-40},{x:S.tx-30,y:S.ty+30},{x:S.tx,y:S.ty},14),Math.max(180,Math.min(420,d*.55)),S.takeoffArrive); }
+        var cb = S.chasing ? function(){ S.mode='cursor'; S.armed=true; S.chasing=false; setDot(false); } : S.takeoffArrive;
+        makeTL(bez({x:S.x,y:S.y},{x:S.x+30,y:S.y-40},{x:S.tx-30,y:S.ty+30},{x:S.tx,y:S.ty},14),Math.max(180,Math.min(420,d*.55)),cb); }
     }
   },{passive:true});
 
@@ -3122,12 +3127,7 @@ html.ink #dflyLayer{display:block}
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ S.mode='perch'; S.armed=false; } });
 
   new MutationObserver(function(){
-    if(isOpen()){ toPanelCorner(); return; }
-    if(!document.body.classList.contains('awake')){
-      if(S.mode!=='perch' && S.mode!=='flight') toPerch();
-    }else if(S.mode==='perch'){
-      toPointer();
-    }
+    if(isOpen()){ toPanelCorner(); }
   }).observe(document.body,{attributes:true,attributeFilter:['class']});
 
   document.addEventListener('click',function(e){
