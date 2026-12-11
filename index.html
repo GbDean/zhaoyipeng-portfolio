@@ -2355,16 +2355,22 @@ if (location.search.indexOf('awake') > -1) wake();
   });
 });</script>
 
-<script>/* 名字微浮：JS 驱动，任何环境下都生效；进入面板即停住 */
+<script>/* 名字微浮：JS 驱动；30Hz + 量化 0.25px + translate3d，毛笔字不再逐帧重绘 */
 (function(){
   var el=document.querySelector('#name'); if(!el) return;
   if(!window.requestAnimationFrame) return;
-  var t0=null, AMP=5, PERIOD=8500;
+  var t0=null, last=null, lastT=null, acc=0, AMP=5, PERIOD=8500, STEP=1000/30;
+  if(el.style) el.style.willChange='transform';
   function tick(now){
-    if(t0===null) t0=now;
-    if(!document.body.classList.contains('open')){
-      var p=(now-t0)/PERIOD*Math.PI*2;
-      el.style.setProperty('transform','translateY('+(Math.sin(p)*AMP).toFixed(2)+'px)','important');
+    if(lastT===null){ lastT=now; acc=STEP; }
+    acc+=now-lastT; lastT=now;
+    if(acc>=STEP){
+      acc=0;
+      if(!document.body.classList.contains('open')){
+        if(t0===null) t0=now;
+        var y=Math.round(Math.sin((now-t0)/PERIOD*Math.PI*2)*AMP*4)/4;
+        if(y!==last){ last=y; el.style.setProperty('transform','translate3d(0,'+y+'px,0)','important'); }
+      }
     }
     requestAnimationFrame(tick);
   }
@@ -2756,4 +2762,34 @@ document.addEventListener('DOMContentLoaded', function(){
   document.addEventListener('DOMContentLoaded',layout);
   setTimeout(layout,400); setTimeout(layout,1200);
 })();
-</script></body></html>
+</script><!-- fix20261212 -->
+<style id="fix20261212">
+/* ① 手机片单：原来 .fcard 是 260px 图列 + 1fr 文字列，手机上一列只有 109px，
+      文字列被压成 0 宽 → 一个字一行，卡片撑到 650px、图几乎看不见。 */
+@media (max-width:900px){
+  html[class] #worksFilms .films.on{display:block !important;max-width:none !important}
+  html[class] #worksFilms .films.on .fcard{
+    display:flex !important;flex-direction:column !important;align-items:stretch !important;
+    width:100% !important;height:auto !important;margin:0 0 14px !important;padding:10px !important;
+    box-sizing:border-box !important;grid-template-columns:none !important
+  }
+  html[class] #worksFilms .films.on .fcard>.shot{
+    width:100% !important;height:auto !important;aspect-ratio:16/9 !important;flex:0 0 auto !important
+  }
+  html[class] #worksFilms .films.on .fcard>.shot img{
+    width:100% !important;height:100% !important;max-height:none !important;object-fit:contain !important
+  }
+  html[class] #worksFilms .films.on .fcard>div{
+    width:100% !important;min-width:0 !important;display:flex !important;flex-direction:column !important;
+    gap:6px !important;writing-mode:horizontal-tb !important
+  }
+  html[class] #worksFilms .films.on .fcard .ttl{display:flex !important;flex-wrap:wrap !important;align-items:baseline !important;gap:6px !important}
+  html[class] #worksFilms .films.on .fcard .spec{flex-basis:100% !important;display:block !important}
+  html[class] #worksFilms .films.on .fcard .acts{display:flex !important;flex-wrap:wrap !important;gap:8px !important;margin-top:4px !important}
+  html[class] #worksFilms .films.on .fcard .act{width:auto !important;white-space:nowrap !important;padding:8px 14px !important;writing-mode:horizontal-tb !important}
+}
+/* ② 名字微浮：毛笔字样带两层 10/22px 阴影，逐帧改 transform 会每帧重绘整块模糊；
+      提到独立合成层，让模糊只栅格化一次。 */
+#name, .core h1{will-change:transform;backface-visibility:hidden}
+</style>
+</body></html>
