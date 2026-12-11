@@ -2847,149 +2847,247 @@ document.addEventListener('DOMContentLoaded', function(){
 </style>
 <!-- dfly20261212 -->
 <style id="dfly20261212">
+/* 鼠标即蜻蜓：只在桌面水墨版、且没开面板时隐藏系统光标 */
+html.ink body:not(.open){cursor:none}
+html.ink body:not(.open) a,html.ink body:not(.open) button,
+html.ink body:not(.open) .node,html.ink body:not(.open) .cat,
+html.ink body:not(.open) .act{cursor:none}
+
 #dflyLayer{position:fixed;inset:0;pointer-events:none;z-index:26;display:none}
 html.ink #dflyLayer{display:block}
-html.ink #dflyLayer #dfly{position:absolute;left:0;top:0;width:0;height:0;
-  transform:translate3d(0,0,0);will-change:transform;filter:drop-shadow(0 6px 10px rgba(40,32,22,.18))}
-#dfly svg{position:absolute;left:-52px;top:-37px;width:104px;height:74px;overflow:visible}
-#dfly .wing{transform-box:fill-box;transform-origin:88% 96%;
-  animation:dflyFlap var(--flap,.42s) ease-in-out infinite alternate}
-#dfly .wingb{transform-box:fill-box;transform-origin:92% 6%;
-  animation:dflyFlap2 var(--flap,.42s) ease-in-out infinite alternate}
-#dfly.fly{--flap:.11s}
-@keyframes dflyFlap{from{transform:scaleY(.34) rotate(-3deg)}to{transform:scaleY(1) rotate(3deg)}}
-@keyframes dflyFlap2{from{transform:scaleY(.34) rotate(3deg)}to{transform:scaleY(1) rotate(-3deg)}}
 @media (max-width:900px){html.ink #dflyLayer{display:none !important}}
+
+#dfly{position:absolute;left:0;top:0;width:0;height:0;will-change:transform;
+  transform:translate3d(0,0,0);filter:drop-shadow(0 5px 8px rgba(40,32,22,.16))}
+#dfly svg{position:absolute;left:-42px;top:-29px;width:84px;height:58px;overflow:visible;
+  transform:scaleY(var(--squash,1))}
+#dfly .wset{transform-box:fill-box;transform-origin:88% 52%;
+  animation:dflyFlap var(--flap,.08s) ease-in-out infinite alternate}
+#dfly .wset.b{transform-origin:88% 48%;animation-name:dflyFlap2}
+@keyframes dflyFlap{from{transform:scaleY(.86) skewX(-1.2deg)}to{transform:scaleY(1) skewX(1.2deg)}}
+@keyframes dflyFlap2{from{transform:scaleY(.86) skewX(1.2deg)}to{transform:scaleY(1) skewX(-1.2deg)}}
+#dfly .w{fill:rgba(66,55,42,.11);stroke:rgba(40,33,24,.55);stroke-width:.7}
+#dfly .v{fill:none;stroke:rgba(40,33,24,.3);stroke-width:.42}
+#dfly .pt{fill:rgba(40,33,24,.55);stroke:none}
+#dfly .ab{fill:#241f19}
+#dfly .sg{fill:none;stroke:rgba(246,240,227,.18);stroke-width:.7}
+#dfly .th{fill:#2b241b}
+#dfly .hd{fill:#1b1712}
+#dfly .eye{fill:#3b3327}
+#dfly .gl{fill:rgba(246,240,227,.5)}
 </style>
-<div id="dflyLayer"><div id="dfly"><svg viewBox="0 0 120 90" aria-hidden="true">
-  <g class="wing"><path d="M78 41 C70 14 44 2 30 10 C22 15 36 34 74 44 Z"
-     fill="rgba(58,48,36,.16)" stroke="rgba(40,33,24,.42)" stroke-width="1.1"/></g>
-  <g class="wingb"><path d="M78 49 C72 72 50 88 36 82 C28 78 42 60 74 47 Z"
-     fill="rgba(58,48,36,.14)" stroke="rgba(40,33,24,.38)" stroke-width="1.1"/></g>
-  <path d="M66 43 C52 41 34 44 22 50 L20 55 C34 49 52 47 66 48 Z" fill="#2b241b"/>
-  <ellipse cx="72" cy="45" rx="11" ry="8.5" fill="#2b241b"/>
-  <circle cx="84" cy="42" r="6.4" fill="#221c15"/>
-  <circle cx="80.5" cy="39.5" r="1.5" fill="rgba(246,240,227,.55)"/>
+<div id="dflyLayer"><div id="dfly"><svg viewBox="0 0 140 96" aria-hidden="true">
+  <defs><clipPath id="wclip"><path d="M98.0,45.5 C72.8,16.9 53.7,2.4 46.0,6.0 C44.6,14.4 63.7,28.9 98.0,45.5 Z"/><path d="M94.0,47.5 C63.7,19.8 39.7,7.5 32.0,13.0 C31.3,22.4 54.5,36.4 94.0,47.5 Z"/></clipPath></defs>
+  <g class="wset">
+      <path class="w" d="M98.0,45.5 C72.8,16.9 53.7,2.4 46.0,6.0 C44.6,14.4 63.7,28.9 98.0,45.5 Z"/>
+      <path class="w" d="M94.0,47.5 C63.7,19.8 39.7,7.5 32.0,13.0 C31.3,22.4 54.5,36.4 94.0,47.5 Z"/>
+      <g clip-path="url(#wclip)">
+        <path class="v" d="M97,45 C73,19 56,7 47,7"/>
+        <path class="v" d="M93,47 C64,22 42,11 33,14"/>
+        <path class="v" d="M86,36 L74,46 M78,29 L64,41 M70,23 L54,35 M60,17 L45,28"/>
+        <path class="v" d="M84,38 L70,50 M76,31 L60,44 M67,24 L50,38 M57,18 L41,31"/>
+      </g>
+      <ellipse class="pt" cx="51" cy="9" rx="4" ry="1.4" transform="rotate(-26 51 9)"/>
+      <ellipse class="pt" cx="38" cy="16" rx="4" ry="1.4" transform="rotate(-30 38 16)"/>
+    </g>
+  <g transform="matrix(1,0,0,-1,0,96)">
+  <g class="wset b">
+      <path class="w" d="M98.0,45.5 C72.8,16.9 53.7,2.4 46.0,6.0 C44.6,14.4 63.7,28.9 98.0,45.5 Z"/>
+      <path class="w" d="M94.0,47.5 C63.7,19.8 39.7,7.5 32.0,13.0 C31.3,22.4 54.5,36.4 94.0,47.5 Z"/>
+      <g clip-path="url(#wclip)">
+        <path class="v" d="M97,45 C73,19 56,7 47,7"/>
+        <path class="v" d="M93,47 C64,22 42,11 33,14"/>
+        <path class="v" d="M86,36 L74,46 M78,29 L64,41 M70,23 L54,35 M60,17 L45,28"/>
+        <path class="v" d="M84,38 L70,50 M76,31 L60,44 M67,24 L50,38 M57,18 L41,31"/>
+      </g>
+      <ellipse class="pt" cx="51" cy="9" rx="4" ry="1.4" transform="rotate(-26 51 9)"/>
+      <ellipse class="pt" cx="38" cy="16" rx="4" ry="1.4" transform="rotate(-30 38 16)"/>
+    </g>
+  </g>
+  <path class="ab" d="M89,46.6 C72,44.6 46,45.2 22,48.2 C20.6,48.5 20.6,50.6 22,50.9 C46,53.6 72,53.4 89,51.6 Z"/>
+  <path class="sg" d="M82,45.4 L82,52.6 M74,45.2 L74,52.7 M66,45.1 L66,52.8 M58,45.2 L58,52.7 M50,45.5 L50,52.6 M42,45.9 L42,52.4 M34,46.4 L34,52 M27,47 L27,51.5"/>
+  <ellipse class="th" cx="96" cy="49" rx="10.5" ry="7.6" transform="rotate(-4 96 49)"/>
+  <circle class="hd" cx="108" cy="48" r="5.4"/>
+  <circle class="eye" cx="112.5" cy="44.4" r="5.6"/>
+  <circle class="eye" cx="112.5" cy="51.6" r="5.6"/>
+  <circle class="gl" cx="110.6" cy="42.6" r="1.4"/>
+  <circle class="gl" cx="110.6" cy="49.8" r="1.4"/>
 </svg></div></div>
 <script id="dfly20261212js">
 (function(){
   var el=document.getElementById('dfly'); if(!el) return;
-  function live(){return document.documentElement.classList.contains('ink') && !matchMedia('(max-width:900px)').matches;}
-  var W=function(){return innerWidth}, H=function(){return innerHeight};
-  var EASE=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
-  var S={tl:[],t:0,start:0,playing:false,onDone:null,pos:null};
+  var R2D=180/Math.PI;
+  var S={mode:'perch',x:innerWidth*.748,y:innerHeight*.792,heading:-10,roll:0,speed:0,
+         tx:innerWidth*.748,ty:innerHeight*.792,seen:false,tl:null,t0:0,pendingAt:760,onDone:null};
+  var pending=null, bypass=false;
 
-  function perch(){return {x:W()*.748,y:H()*.792,rot:-10};}
-  function nameRect(){var e=document.getElementById('name');return e?e.getBoundingClientRect():null;}
+  function live(){return document.documentElement.classList.contains('ink') && innerWidth>900;}
+  function isOpen(){return document.body.classList.contains('open');}
+  function perch(){return {x:innerWidth*.748,y:innerHeight*.792};}
+  function angWrap(d){return ((d+540)%360)-180;}
+  function angLerp(a,b,k){return a+angWrap(b-a)*k;}
 
-  function apply(p){S.pos=p;el.style.transform='translate3d('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px,0) rotate('+p.rot.toFixed(1)+'deg)';}
-  function bez(p0,p1,p2,p3,n){var o=[];for(var i=0;i<=n;i++){var t=i/n,m=1-t;
-    o.push({x:m*m*m*p0.x+3*m*m*t*p1.x+3*m*t*t*p2.x+t*t*t*p3.x,
-            y:m*m*m*p0.y+3*m*m*t*p1.y+3*m*t*t*p2.y+t*t*t*p3.y});}return o;}
-  function tlFrom(pts,dur,r0,r1){var tl=[],n=pts.length-1;
-    for(var i=0;i<=n;i++){var u=i/n,e=EASE(u),p=pts[i];
-      tl.push({t:u*dur,x:p.x,y:p.y,rot:r0+(r1-r0)*e});}return tl;}
-
-  function play(tl,done){
-    S.tl=tl;S.t=0;S.start=performance.now();S.playing=true;S.onDone=done;
-    el.classList.add('fly');apply(tl[0]);requestAnimationFrame(step);
+  function draw(){
+    var s=S.roll?Math.max(.72,1-Math.min(Math.abs(S.roll),1)*.16):1;
+    el.style.setProperty('--squash',s.toFixed(3));
+    var bob=(S.mode==='cursor'&&S.speed<1.2)?Math.sin(performance.now()/620)*1.7:0;
+    el.style.transform='translate3d('+S.x.toFixed(1)+'px,'+(S.y+bob).toFixed(1)+'px,0) rotate('+S.heading.toFixed(1)+'deg)';
+    var flap=S.mode==='perch'?'.42s':(S.speed>26?'.052s':'.075s');
+    el.style.setProperty('--flap',flap);
   }
-  function step(){
-    if(!S.playing)return;
-    S.t=performance.now()-S.start;if(pending&&S.t>=760)openPending();var tl=S.tl,last=tl[tl.length-1];
-    if(S.t>=last.t){apply(last);S.playing=false;el.classList.remove('fly');
-      var d=S.onDone;S.onDone=null;if(d)d();return;}
-    var i=1;while(i<tl.length&&tl[i].t<S.t)i++;
-    var a=tl[i-1],b=tl[i],f=(S.t-a.t)/Math.max(1,(b.t-a.t));
-    apply({x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,rot:a.rot+(b.rot-a.rot)*f});
-    requestAnimationFrame(step);
-  }
-  function from(){return S.pos||perch();}
 
-  /* 起飞：绕名字飞一圈，停在名字右上 */
-  function circleName(done){
-    var p=from(),r=nameRect();if(!r){done&&done();return;}
+  /* 一串点 → 带朝向的时间轴：朝向取每段切线，保证头永远朝前（不会倒着飞） */
+  function makeTL(pts,dur,done){
+    var n=pts.length-1,tl=[],prev=S.heading,i,ang;
+    for(i=0;i<=n;i++){
+      var a=pts[Math.max(0,i-1)], b=pts[Math.min(n,i+1)];
+      var dx=b.x-a.x, dy=b.y-a.y;
+      ang=(Math.abs(dx)+Math.abs(dy)>.01)?Math.atan2(dy,dx)*R2D:prev;
+      prev=prev+angWrap(ang-prev); tl.push(prev);
+    }
+    /* 首尾各插一段缓冲，避免起手/收手跳变 */
+    var out=[{t:0,x:pts[0].x,y:pts[0].y,h:S.heading}];
+    for(i=0;i<=n;i++) out.push({t:(i/n)*dur,x:pts[i].x,y:pts[i].y,h:tl[i]});
+    S.tl=out; S.t0=performance.now(); S.mode='flight'; S.onDone=done||null;
+  }
+
+  function bez(p0,p1,p2,p3,n){
+    var o=[],i,t,m;
+    for(i=0;i<=n;i++){t=i/n;m=1-t;
+      o.push({x:m*m*m*p0.x+3*m*m*t*p1.x+3*m*t*t*p2.x+t*t*t*p3.x,
+              y:m*m*m*p0.y+3*m*m*t*p1.y+3*m*t*t*p2.y+t*t*t*p3.y});}
+    return o;
+  }
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+
+  function openPending(){
+    if(!pending) return;
+    var node=pending; pending=null;
+    try{
+      if(typeof openPanel==='function'){openPanel(node.dataset.p);}
+      else{bypass=true;node.click();}
+    }catch(e){bypass=true;node.click();}
+  }
+
+  /* 落到某个入口：短距离、先压一下再抬头，然后开面板 */
+  function landOn(node){
+    var r=node.getBoundingClientRect();
+    var tx=r.left+r.width*.5, ty=r.top-14;
+    var p={x:S.x,y:S.y};
+    var pts=bez(p,{x:p.x+(tx-p.x)*.4,y:p.y-40},{x:tx,y:ty-30},{x:tx,y:ty},18);
+    S.pendingAt=Math.min(700, 260+Math.hypot(tx-p.x,ty-p.y)*.6);
+    pending=node;
+    makeTL(pts,S.pendingAt+120,null);
+  }
+
+  /* 点名字：从当前位置绕名字一圈，再回到手上 */
+  function orbitName(){
+    var r=document.getElementById('name').getBoundingClientRect();
     var cx=r.left+r.width/2, cy=r.top+r.height/2;
-    var up={x:p.x,y:p.y-70};
-    var pre={x:cx+r.width*.75,y:cy-150};
-    var seq=[tlFrom(bez(p,{x:p.x,y:p.y-40},{x:up.x+40,y:up.y-40},pre,20),700,p.rot,-24)];
-    /* 椭圆绕行 1.15 圈 */
-    var rx=r.width/2+18, ry=78, turns=1.0, N=72, pts=[];
-    for(var i=0;i<=N;i++){var th=-Math.PI*0.5+turns*Math.PI*2*(i/N);
+    var p={x:S.x,y:S.y};
+    var rx=r.width/2+18, ry=78, N=72, pts=[];
+    pts=bez(p,{x:p.x,y:p.y-60},{x:cx+rx,y:cy-ry},{x:cx+rx,y:cy},14);
+    for(var i=0;i<=N;i++){var th=-Math.PI*.5+Math.PI*2*(i/N);
       pts.push({x:cx+rx*Math.cos(th),y:cy+ry*Math.sin(th)});}
-    seq.push(tlFrom(pts,3000,-24,6));
-    var end=pts[pts.length-1];
-    seq.push(tlFrom(bez(end,{x:end.x+60,y:end.y-20},{x:r.right+56,y:r.top-6},{x:r.right+44,y:r.top+10},16),600,6,0));
-    var all=[];var off=0;
-    seq.forEach(function(seg){seg.forEach(function(k){all.push({t:k.t+off,x:k.x,y:k.y,rot:k.rot});});off+=seg[seg.length-1].t+90;});
-    play(all,done);
-  }
-
-  /* 落到某个入口上 */
-  function landOn(node,done){
-    var nr=node.getBoundingClientRect(), p=from();
-    var tx=nr.left+nr.width*0.5+10, ty=nr.top-16;
-    var mid={x:(p.x+tx)/2,y:Math.min(p.y,ty)-90};
-    var pts=bez(p,{x:p.x+30,y:p.y-50},mid,{x:tx,y:ty-6},28);
-    var tl=tlFrom(pts,820,p.rot,0);
-    tl.push({t:900,x:tx,y:ty,rot:0});
-    play(tl,done);
+    makeTL(pts,3400,null);
   }
 
   function backToPerch(){
-    var p=from(), a=perch();
-    var pts=bez(p,{x:p.x+60,y:p.y+40},{x:a.x-90,y:a.y-120},{x:a.x,y:a.y},26);
-    var tl=tlFrom(pts,1100,p.rot,a.rot);
-    play(tl,null);
+    var p={x:S.x,y:S.y}, a=perch();
+    makeTL(bez(p,{x:p.x+50,y:p.y+30},{x:a.x-80,y:a.y-110},{x:a.x,y:a.y},22),1100,null);
   }
 
-  /* 拦截入口点击：先飞过去再开面板 */
-  var bypass=false, pending=null;
-  function openPending(){
-    if(!pending) return;
-    var node=pending, p=node.dataset.p; pending=null;
-    try{
-      if(typeof openPanel==='function'){openPanel(p);}
-      else{bypass=true;node.click();}
-    }catch(err){ bypass=true; node.click(); }
+  /* ---- 主循环 ---- */
+  function loop(now){
+    if(S.mode==='cursor' && !isOpen()){
+      var dx=S.tx-S.x, dy=S.ty-S.y, sp=Math.hypot(dx,dy);
+      S.speed=sp;
+      S.x+=dx*.26; S.y+=dy*.26;
+      if(sp>1.2){
+        var want=Math.atan2(dy,dx)*R2D, old=S.heading;
+        S.heading=angLerp(S.heading,want,.22);
+        S.roll=Math.max(-1,Math.min(1,(S.heading-old)/6));
+      }else{ S.roll*=.9; }
+    }else if(S.mode==='flight'){
+      var t=now-S.t0, tl=S.tl, last=tl[tl.length-1];
+      if(t>=last.t){ t=last.t; S.x=last.x; S.y=last.y; S.heading=last.h;
+        if(pending && S.onDone){S.onDone();}
+        S.mode=isOpen()?'perch':'cursor';
+        if(S.mode==='cursor'){S.tx=S.x;S.ty=S.y;}
+      }else{
+        var i=1; while(i<tl.length && tl[i].t<t) i++;
+        var a=tl[i-1], b=tl[i]||a, f=(t-a.t)/Math.max(1,(b.t-a.t));
+        S.x=a.x+(b.x-a.x)*f; S.y=a.y+(b.y-a.y)*f;
+        S.heading=angLerp(S.heading,a.h+(b.h-a.h)*f,.45); if(S.heading>180)S.heading-=360; if(S.heading<-180)S.heading+=360;
+        S.roll=Math.max(-1,Math.min(1,angWrap(b.h-a.h)/8));
+        if(pending && t>=S.pendingAt) openPending();
+      }
+    }else{ /* perch */
+      var pp=perch();
+      S.x+=(pp.x-S.x)*.07; S.y+=(pp.y-S.y)*.07;
+      S.heading=angLerp(S.heading,-10,.05); S.roll*=.95; S.speed=0;
+    }
+    draw();
+    requestAnimationFrame(loop);
   }
+
+  /* ---- 鼠标即蜻蜓 ---- */
+  document.addEventListener('mousemove',function(e){
+    if(!live()) return;
+    S.seen=true; S.tx=e.clientX; S.ty=e.clientY;
+    if(S.mode==='perch' && !isOpen()) S.mode='cursor';
+    if(S.mode==='cursor'){ /* 跟随由主循环做 */ }
+  },{passive:true});
+
+  /* 入口点击：先落定再开面板 */
   document.addEventListener('click',function(e){
     var node=e.target.closest&&e.target.closest('.node');
     if(!node) return;
-    if(!live()) return;
     if(bypass){bypass=false;return;}
-    e.preventDefault();e.stopPropagation();
-    pending=node;
+    if(!live()||isOpen()) return;
+    e.preventDefault(); e.stopPropagation();
     landOn(node);
-    setTimeout(function(){ if(pending===node) openPending(); }, 1500);
   },true);
 
-  /* 点名字：起飞绕一圈 */
+  /* 点名字：绕一圈 */
   var nm=document.getElementById('name');
-  if(nm){nm.addEventListener('click',function(e){if(!live())return;e.stopPropagation();circleName();});}
+  if(nm){nm.addEventListener('click',function(e){
+    if(!live()||isOpen()) return;
+    e.stopPropagation(); orbitName();
+  });}
 
-  /* 面板关掉就飞回莲叶 */
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&live())setTimeout(backToPerch,320);});
+  /* 面板关掉 → 回莲叶；开面板时也回（蜻蜓不挡内容） */
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ S.mode='perch'; }
+  });
   document.addEventListener('click',function(e){
-    if(live()&&e.target.closest&&e.target.closest('[data-close],.close,.back'))setTimeout(backToPerch,320);
+    if(e.target.closest&&e.target.closest('[data-close],.close,.back')) S.mode='perch';
   },false);
+  var body=document.body;
+  new MutationObserver(function(){
+    if(isOpen()){ S.mode='perch'; S.pendingAt=760; }
+  }).observe(body,{attributes:true,attributeFilter:['class']});
 
-  /* 落位 */
-  apply(perch());
+  draw();
+  requestAnimationFrame(loop);
 
-  /* 调试：定格到某毫秒 */
-  window.__dfly={seek:function(ms){if(!S.tl.length)return 'no timeline';
-      var tl=S.tl,last=tl[tl.length-1];ms=Math.max(0,Math.min(ms,last.t));
-      if(pending&&ms>=760)openPending();
-      var i=1;while(i<tl.length&&tl[i].t<ms)i++;var a=tl[i-1],b=tl[i]||a;
-      if(ms>=last.t-1){apply(last);S.playing=false;el.classList.remove('fly');
-        var d0=S.onDone;S.onDone=null;if(d0)setTimeout(d0,0);
-        return JSON.stringify({t:ms,total:last.t,done:true});}
-      var f=(ms-a.t)/Math.max(1,(b.t-a.t));apply({x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,rot:a.rot+(b.rot-a.rot)*f});
-      return JSON.stringify({t:ms,total:last.t,x:Math.round(S.pos.x),y:Math.round(S.pos.y)});},
-    perch:function(){play(tlFrom([perch()],1,0,perch().rot),null);apply(perch());return 'ok';},
-    circle:circleName, land:function(sel){var n=document.querySelector(sel);if(n)landOn(n);},
-    state:function(){return JSON.stringify({playing:S.playing,pos:S.pos,segs:S.tl.length});}};
+  /* 调试：定格飞行 / 指定指针位置（无头浏览器用） */
+  window.__dfly={
+    seek:function(ms){
+      if(!S.tl) return 'no timeline';
+      var tl=S.tl,last=tl[tl.length-1]; ms=Math.max(0,Math.min(ms,last.t));
+      var i=1; while(i<tl.length&&tl[i].t<ms)i++;
+      var a=tl[i-1],b=tl[i]||a,f=(ms-a.t)/Math.max(1,(b.t-a.t));
+      S.x=a.x+(b.x-a.x)*f; S.y=a.y+(b.y-a.y)*f;
+      S.heading=a.h+(b.h-a.h)*f; draw();
+      if(pending&&ms>=S.pendingAt) openPending();
+      return JSON.stringify({t:ms,total:last.t,x:Math.round(S.x),y:Math.round(S.y),h:Math.round(S.heading)});
+    },
+    pointer:function(x,y){S.tx=x;S.ty=y;S.seen=true;if(S.mode==='perch')S.mode='cursor';return 'ok';},
+    toPerch:function(){S.mode='perch';return 'ok';},
+    state:function(){return JSON.stringify({mode:S.mode,x:Math.round(S.x),y:Math.round(S.y),h:Math.round(S.heading),pending:!!pending});}
+  };
 })();
 </script>
-</body></html>
+
+</body></html</g>>
