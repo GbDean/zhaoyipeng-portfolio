@@ -3140,7 +3140,7 @@ html.ink #dflyLayer{display:block}
   requestAnimationFrame(loop);
 
   /* 若指针已在画面里，0.6s 后主动起飞 */
-  setTimeout(function(){ if(live()&&!isOpen()&&S.mode==='perch') takeoff(); },1200);
+  /* 不再自动起飞：只有指针真的动过（拿到真实坐标）才起飞，否则它会飞到画面中心、看起来像飞到名字上 */
 
   window.__dfly={
     seek:function(ms){
