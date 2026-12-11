@@ -2792,4 +2792,57 @@ document.addEventListener('DOMContentLoaded', function(){
       提到独立合成层，让模糊只栅格化一次。 */
 #name, .core h1{will-change:transform;backface-visibility:hidden}
 </style>
+<!-- fix20261212b -->
+<style id="fix20261212b">
+@media (max-width:900px){
+  html[class] #p-contact .icons{
+    display:flex !important;flex-direction:column !important;align-items:stretch !important;
+    gap:12px !important;height:auto !important;width:100% !important;flex-wrap:nowrap !important;
+    padding-top:4px !important
+  }
+  html[class] #p-contact .cicon{
+    display:flex !important;flex-direction:row !important;align-items:center !important;justify-content:flex-start !important;
+    width:100% !important;height:auto !important;aspect-ratio:auto !important;border-radius:14px !important;
+    padding:14px 16px !important;gap:12px !important;box-sizing:border-box !important
+  }
+  html[class] #p-contact .cicon::before{display:none !important}
+  html[class] #p-contact .cicon:hover{transform:none !important;box-shadow:none !important}
+  html[class] #p-contact .cicon svg{order:-1 !important;width:24px !important;height:24px !important;flex:0 0 auto !important}
+  html[class] #p-contact .cicon .clabel{
+    position:static !important;transform:none !important;font-size:12.5px !important;
+    letter-spacing:.18em !important;opacity:.72 !important;flex:0 0 auto !important;top:auto !important
+  }
+  html[class] #p-contact .cicon .cval{
+    position:static !important;transform:none !important;opacity:1 !important;
+    margin-left:auto !important;text-align:right !important;font-size:13.5px !important;
+    bottom:auto !important;left:auto !important
+  }
+}
+</style>
+<!-- fix20261212c -->
+<style id="fix20261212c">
+@media (max-width:900px){
+  html[class] #p-contact .ccenter{justify-content:flex-start !important;padding-top:14px !important}
+}
+</style>
+<!-- fix20261212d -->
+<style id="fix20261212d">
+@media (max-width:900px){
+  html[class] #p-works .act{
+    display:inline-flex !important;align-items:center !important;justify-content:center !important;
+    min-height:40px !important;padding:10px 16px !important;box-sizing:border-box !important
+  }
+  html[class] #p-works .back{
+    display:inline-flex !important;align-items:center !important;
+    min-height:36px !important;padding:6px 2px !important;box-sizing:border-box !important
+  }
+}
+</style>
+<!-- fix20261212e -->
+<style id="fix20261212e">
+@media (max-width:900px){
+  html[class] #p-contact .cicon{flex-wrap:wrap !important;row-gap:6px !important}
+  html[class] #p-contact .cicon .cval{flex:0 1 auto !important;max-width:100% !important;margin-left:auto !important}
+}
+</style>
 </body></html>
