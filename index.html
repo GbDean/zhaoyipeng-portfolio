@@ -2421,7 +2421,7 @@ if (location.search.indexOf('awake') > -1) wake();
   var saved=null;
   try{saved=localStorage.getItem('pf-theme')}catch(e){}
   var q=(location.search.match(/[?&]theme=(ink|tech)/)||[])[1];
-  var t=q||saved||'ink';
+  var t=q||'ink';   /* 首屏固定水墨；切换只在本次浏览生效，不再被 localStorage 拉回科技版 */
   root.classList.remove('ink','tech'); root.classList.add(t);
   var btn=document.getElementById('skinToggle');
   function label(){ if(btn) btn.textContent = (root.classList.contains('ink')?'切换 技':'切换 墨'); }
@@ -3099,7 +3099,7 @@ html.ink #dflyLayer{display:block}
     if(!live()) return;
     S.tx=e.clientX; S.ty=e.clientY;
     var now=performance.now();
-    if(S.mode==='perch' && !isOpen() && now>armAt && document.body.classList.contains('awake')){ takeoff(); return; }
+    if(S.mode==='perch' && !isOpen() && now>armAt){ takeoff(); return; }
     if(S.mode==='flight' && !S.armed && now-lastRetarget>130 && S.takeoffArrive){
       var d=Math.hypot(S.tx-S.x,S.ty-S.y);
       if(d>24){ lastRetarget=now;
