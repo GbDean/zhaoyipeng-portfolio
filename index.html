@@ -2859,7 +2859,7 @@ html.ink #dflyLayer{display:block}
 
 #dfly{position:absolute;left:0;top:0;width:0;height:0;will-change:transform;
   transform:translate3d(0,0,0);filter:drop-shadow(0 5px 8px rgba(40,32,22,.16))}
-#dfly svg{position:absolute;left:-64px;top:-50px;width:128px;height:101px;overflow:visible;
+#dfly svg{position:absolute;left:-110px;top:-50px;width:128px;height:101px;overflow:visible;
   transform:scaleY(var(--squash,1))}
 #dfly .wset{transform-box:fill-box;transform-origin:88% 52%;
   animation:dflyFlap var(--flap,.08s) ease-in-out infinite alternate}
@@ -2879,31 +2879,33 @@ html.ink #dflyLayer{display:block}
 <div id="dflyLayer"><div id="dfly"><svg viewBox="0 0 190 150" aria-hidden="true">
   <defs><clipPath id="wclip"><path d="M143.0,70.0 C156.4,42.2 163.8,7.2 160.4,0.1 C154.1,4.8 144.3,39.1 143.0,70.0 Z"/><path d="M136.0,73.0 C138.8,41.1 131.5,4.9 124.4,-0.1 C119.2,6.8 123.5,43.5 136.0,73.0 Z"/></clipPath></defs>
   <g class="wset">
-      <path class="w" d="M143.0,70.0 C156.4,42.2 163.8,7.2 160.4,0.1 C154.1,4.8 144.3,39.1 143.0,70.0 Z"/>
-      <path class="w" d="M136.0,73.0 C138.8,41.1 131.5,4.9 124.4,-0.1 C119.2,6.8 123.5,43.5 136.0,73.0 Z"/>
-      <g clip-path="url(#wclip)">
-        <path class="v" d="M143,70 L160,0"/>
-        <path class="v" d="M136,73 L124,-0"/>
-        <path class="v" d="M146,57 L159,45 M141,44 L156,31 M135,31 L150,18 M129,18 L142,8"/>
-        <path class="v" d="M139,58 L127,41 M134,45 L121,27 M129,32 L116,15"/>
-        <path class="v" d="M148,64 L148,52 M144,52 L144,40 M140,40 L140,28 M136,28 L136,17"/>
+      <g class="wg fw">
+        <path class="w" d="M143.0,70.0 C156.4,42.2 163.8,7.2 160.4,0.1 C154.1,4.8 144.3,39.1 143.0,70.0 Z"/>
+        <g clip-path="url(#wclip)"><path class="v" d="M143,70 L160,0"/>
+          <path class="v" d="M146,57 L159,45 M141,44 L156,31 M135,31 L150,18 M129,18 L142,8"/></g>
+        <ellipse class="pt" cx="158" cy="9" rx="4.6" ry="1.5" transform="rotate(-76 158 9)"/>
       </g>
-      <ellipse class="pt" cx="158" cy="9" rx="4.6" ry="1.5" transform="rotate(-76 158 9)"/>
-      <ellipse class="pt" cx="126" cy="7" rx="4.6" ry="1.5" transform="rotate(-99 126 7)"/>
+      <g class="wg hw">
+        <path class="w" d="M136.0,73.0 C138.8,41.1 131.5,4.9 124.4,-0.1 C119.2,6.8 123.5,43.5 136.0,73.0 Z"/>
+        <g clip-path="url(#wclip)"><path class="v" d="M136,73 L124,-0"/>
+          <path class="v" d="M139,58 L127,41 M134,45 L121,27 M129,32 L116,15"/></g>
+        <ellipse class="pt" cx="126" cy="9" rx="4.6" ry="1.5" transform="rotate(-99 126 9)"/>
+      </g>
     </g>
   <g transform="matrix(1,0,0,-1,0,150)">
-  <g class="wset b">
-      <path class="w" d="M143.0,70.0 C156.4,42.2 163.8,7.2 160.4,0.1 C154.1,4.8 144.3,39.1 143.0,70.0 Z"/>
-      <path class="w" d="M136.0,73.0 C138.8,41.1 131.5,4.9 124.4,-0.1 C119.2,6.8 123.5,43.5 136.0,73.0 Z"/>
-      <g clip-path="url(#wclip)">
-        <path class="v" d="M143,70 L160,0"/>
-        <path class="v" d="M136,73 L124,-0"/>
-        <path class="v" d="M146,57 L159,45 M141,44 L156,31 M135,31 L150,18 M129,18 L142,8"/>
-        <path class="v" d="M139,58 L127,41 M134,45 L121,27 M129,32 L116,15"/>
-        <path class="v" d="M148,64 L148,52 M144,52 L144,40 M140,40 L140,28 M136,28 L136,17"/>
+  <g class="wset">
+      <g class="wg fw">
+        <path class="w" d="M143.0,70.0 C156.4,42.2 163.8,7.2 160.4,0.1 C154.1,4.8 144.3,39.1 143.0,70.0 Z"/>
+        <g clip-path="url(#wclip)"><path class="v" d="M143,70 L160,0"/>
+          <path class="v" d="M146,57 L159,45 M141,44 L156,31 M135,31 L150,18 M129,18 L142,8"/></g>
+        <ellipse class="pt" cx="158" cy="9" rx="4.6" ry="1.5" transform="rotate(-76 158 9)"/>
       </g>
-      <ellipse class="pt" cx="158" cy="9" rx="4.6" ry="1.5" transform="rotate(-76 158 9)"/>
-      <ellipse class="pt" cx="126" cy="7" rx="4.6" ry="1.5" transform="rotate(-99 126 7)"/>
+      <g class="wg hw">
+        <path class="w" d="M136.0,73.0 C138.8,41.1 131.5,4.9 124.4,-0.1 C119.2,6.8 123.5,43.5 136.0,73.0 Z"/>
+        <g clip-path="url(#wclip)"><path class="v" d="M136,73 L124,-0"/>
+          <path class="v" d="M139,58 L127,41 M134,45 L121,27 M129,32 L116,15"/></g>
+        <ellipse class="pt" cx="126" cy="9" rx="4.6" ry="1.5" transform="rotate(-99 126 9)"/>
+      </g>
     </g>
   </g>
   <path class="ab" d="M22,74.2 C40,71.8 80,71.9 138,72.9 L138,77.1 C80,78.1 40,78.2 22,75.8 C20.4,75.6 20.4,74.4 22,74.2 Z"/>
@@ -2977,10 +2979,12 @@ html.ink #dflyLayer{display:block}
     var p=perch(), t={x:S.tx,y:S.ty};
     var d=Math.hypot(t.x-p.x,t.y-p.y), dur=Math.max(300,Math.min(560,d*.55));
     setDot(true);
-    makeTL(bez(p,{x:p.x,y:p.y-60},{x:t.x-40,y:t.y+50},{x:t.x,y:t.y},26),dur,function(){
+    function arrive(){
       S.armed=true; S.mode='cursor'; setDot(false);
       if(intent){var it=intent;intent=null;runIntent(it);}
-    });
+    }
+    S.takeoffArrive=arrive;
+    makeTL(bez(p,{x:p.x,y:p.y-60},{x:t.x-40,y:t.y+50},{x:t.x,y:t.y},26),dur,arrive);
   }
 
   function openPending(){
@@ -3073,9 +3077,17 @@ html.ink #dflyLayer{display:block}
   }
 
   /* ---- 事件 ---- */
+  var armAt=performance.now()+320, lastRetarget=0;
   document.addEventListener('mousemove',function(e){
     if(!live()) return;
     S.tx=e.clientX; S.ty=e.clientY;
+    var now=performance.now();
+    if(S.mode==='perch' && !isOpen() && now>armAt){ takeoff(); return; }
+    if(S.mode==='flight' && !S.armed && now-lastRetarget>130 && S.takeoffArrive){
+      var d=Math.hypot(S.tx-S.x,S.ty-S.y);
+      if(d>24){ lastRetarget=now;
+        makeTL(bez({x:S.x,y:S.y},{x:S.x+30,y:S.y-40},{x:S.tx-30,y:S.ty+30},{x:S.tx,y:S.ty},14),Math.max(180,Math.min(420,d*.55)),S.takeoffArrive); }
+    }
   },{passive:true});
 
   /* 飞行中点击：记住意图，落定后执行 */
@@ -3107,7 +3119,7 @@ html.ink #dflyLayer{display:block}
   requestAnimationFrame(loop);
 
   /* 若指针已在画面里，0.6s 后主动起飞 */
-  setTimeout(function(){ if(live()&&!isOpen()&&S.mode==='perch') takeoff(); },700);
+  setTimeout(function(){ if(live()&&!isOpen()&&S.mode==='perch') takeoff(); },1200);
 
   window.__dfly={
     seek:function(ms){
@@ -3127,4 +3139,59 @@ html.ink #dflyLayer{display:block}
 })();
 </script>
 
-</body></html</g>>
+<!-- fix20261213 -->
+<style id="fix20261213">
+html.ink body:not(.open), html.ink body:not(.open) *{cursor:none !important}
+html.ink body:not(.open) #name, html.ink body:not(.open) #name *,
+html.ink body:not(.open) .core, html.ink body:not(.open) .core *,
+html.ink body:not(.open) a, html.ink body:not(.open) button{cursor:none !important}
+
+html.tech .node .k{transition:color .3s !important}
+html.tech .node:hover .k{transform:none !important;letter-spacing:.10em !important}
+
+html #dfly .wset{animation:none !important;transform:none !important}
+html #dfly .wg{transform-box:fill-box;transform-origin:50% 96%;
+  animation:dflyStroke var(--flap,.09s) ease-in-out infinite alternate}
+html #dfly .wg.fw{transform-origin:38% 94%}
+html #dfly .wg.hw{transform-origin:62% 95%;animation-delay:calc(var(--flap,.09s) * -.55)}
+/* 水墨版全局把 animation 关了（html.ink *{animation:none!important}），这里只给蜻蜓翅膀开回来 */
+html.ink #dfly .wg{animation:dflyStroke var(--flap,.09s) ease-in-out infinite alternate !important}
+html.ink #dfly .wg.hw{animation-delay:calc(var(--flap,.09s) * -.55) !important}
+@keyframes dflyStroke{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+</style>
+
+<script id="inkfit20261213">
+(function(){
+  function fit(){
+    if(!document.documentElement.classList.contains('ink')) return;
+    if(innerWidth<=900||innerHeight<520) return;
+    var name=document.getElementById('name'); if(!name) return;
+    var n=name.getBoundingClientRect();
+    var GAPY_T=84, GAPY_B=118, GAPX=64, K=25, I=13, V=14;
+    function put(sel,cx,cy,anchor){
+      var el=document.querySelector(sel); if(!el) return;
+      el.style.setProperty('position','absolute','important');
+      el.style.setProperty('right','auto','important');
+      el.style.setProperty('bottom','auto','important');
+      el.style.setProperty('left',Math.round(cx)+'px','important');
+      el.style.setProperty('top',Math.round(cy)+'px','important');
+      el.style.setProperty('transform',anchor==='top'?'translate(-50%,-100%)':
+        anchor==='bottom'?'translate(-50%,0)':anchor==='right'?'translate(0,-50%)':'translate(-100%,-50%)','important');
+      el.style.setProperty('text-align',anchor==='left'?'right':'left','important');
+    }
+    var cx=n.left+n.width/2, cy=n.top+n.height/2;
+    put('.node.n1', cx, n.top-GAPY_T, 'top');
+    put('.node.n4', cx, n.bottom+GAPY_B, 'bottom');
+    put('.node.n2', n.right+GAPX, cy+8, 'right');
+    put('.node.n3', n.left-GAPX, cy+8, 'left');
+    document.querySelectorAll('.node .k').forEach(function(e){e.style.setProperty('font-size',K+'px','important')});
+    document.querySelectorAll('.node .idx').forEach(function(e){e.style.setProperty('font-size',I+'px','important')});
+    document.querySelectorAll('.node .v').forEach(function(e){e.style.setProperty('font-size',V+'px','important')});
+  }
+  setTimeout(fit,80); setTimeout(fit,600); setTimeout(fit,1400);
+  window.addEventListener('load',function(){setTimeout(fit,80)});
+  window.addEventListener('resize',function(){setTimeout(fit,120)});
+  window.__inkfit=fit;
+})();
+</script>
+</body></html>
