@@ -2847,7 +2847,7 @@ document.addEventListener('DOMContentLoaded', function(){
 </style>
 <!-- dfly20261212 -->
 <style id="dfly20261212">
-#dflyLayer{position:fixed;inset:0;pointer-events:none;z-index:60;display:none}
+#dflyLayer{position:fixed;inset:0;pointer-events:none;z-index:26;display:none}
 html.ink #dflyLayer{display:block}
 html.ink #dflyLayer #dfly{position:absolute;left:0;top:0;width:0;height:0;
   transform:translate3d(0,0,0);will-change:transform;filter:drop-shadow(0 6px 10px rgba(40,32,22,.18))}
@@ -2961,6 +2961,7 @@ html.ink #dflyLayer #dfly{position:absolute;left:0;top:0;width:0;height:0;
     e.preventDefault();e.stopPropagation();
     pending=node;
     landOn(node);
+    setTimeout(function(){ if(pending===node) openPending(); }, 1500);
   },true);
 
   /* 点名字：起飞绕一圈 */
