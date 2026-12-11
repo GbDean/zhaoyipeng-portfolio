@@ -3231,4 +3231,22 @@ html.tech .core .role, html.tech .core .hint{
   font-family:"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif !important;
 }
 </style>
+<!-- fix20261213f -->
+<style id="fix20261213f">
+/* ① 悬停/点击不再跳：base 与 hover 用同一个 transform（保住各自的 -50% 居中） */
+/* 注意：页面在 body.awake 时有一段 (0,3,2) 的 transform:translate(var(--tx,0),var(--ty,0))，
+   会把这里的 -50% 居中顶掉（这就是“点一下四个入口往右跳”的真因）。所以 awake 状态也要写进来。 */
+html.tech .node.n1, html.tech .node.n1:hover,
+html.tech body.awake .node.n1, html.tech body.awake .node.n1:hover{transform:translate(-50%, 50px) !important}
+html.tech .node.n4, html.tech .node.n4:hover,
+html.tech body.awake .node.n4, html.tech body.awake .node.n4:hover{transform:translate(-50%, -40px) !important}
+html.tech .node.n3, html.tech .node.n3:hover,
+html.tech body.awake .node.n3, html.tech body.awake .node.n3:hover{transform:translate(40px, -50%) !important}
+html.tech .node.n2, html.tech .node.n2:hover,
+html.tech body.awake .node.n2, html.tech body.awake .node.n2:hover{transform:translate(-40px, -50%) !important}
+/* ② 字号 +10% 左右 */
+html.tech .node .k{font-size:19px !important}
+html.tech .node .idx{font-size:11px !important}
+html.tech .node .v{font-size:12px !important}
+</style>
 </body></html>
