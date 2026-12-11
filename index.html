@@ -2057,7 +2057,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
 <div class="tclock" id="tclock">TC<b>00:09:06:23</b></div>
 <div class="rule t"></div><div class="rule b"></div>
-<div class="meta"><span>Portfolio / Post-Production</span><span>广州 · 2026</span></div>
+<div class="meta"><span>Portfolio / Post-Production</span></div>
 
 <div class="veil" id="veil"></div>
 
@@ -2134,6 +2134,7 @@ function wake() {
   }
 }
 function sleepNow() {
+  if (document.body.classList.contains('nodes-on')) return;   /* 入口还亮着（点过名字）就先别睡，别把提示语改回去 */
   body.classList.remove('awake');
   const h = document.querySelector('.hint');
   if (h) h.textContent = '点击名字';
@@ -3299,7 +3300,7 @@ html .node .idx{transition:color .25s ease !important}
 <script id="nodeson20261213">
 (function(){
   var name=document.getElementById('name'); if(!name) return;
-  var timer=null, HOLD=6000;
+  var timer=null, HOLD=30000;
   var hintEl=document.querySelector('.hint');
   function setHint(t){ if(hintEl) hintEl.textContent=t; }
   function show(){
