@@ -2859,15 +2859,15 @@ html.ink #dflyLayer{display:block}
 
 #dfly{position:absolute;left:0;top:0;width:0;height:0;will-change:transform;
   transform:translate3d(0,0,0);filter:drop-shadow(0 5px 8px rgba(40,32,22,.16))}
-#dfly svg{position:absolute;left:-42px;top:-29px;width:84px;height:58px;overflow:visible;
+#dfly svg{position:absolute;left:-64px;top:-50px;width:128px;height:101px;overflow:visible;
   transform:scaleY(var(--squash,1))}
 #dfly .wset{transform-box:fill-box;transform-origin:88% 52%;
   animation:dflyFlap var(--flap,.08s) ease-in-out infinite alternate}
 #dfly .wset.b{transform-origin:88% 48%;animation-name:dflyFlap2}
 @keyframes dflyFlap{from{transform:scaleY(.86) skewX(-1.2deg)}to{transform:scaleY(1) skewX(1.2deg)}}
 @keyframes dflyFlap2{from{transform:scaleY(.86) skewX(1.2deg)}to{transform:scaleY(1) skewX(-1.2deg)}}
-#dfly .w{fill:rgba(66,55,42,.11);stroke:rgba(40,33,24,.55);stroke-width:.7}
-#dfly .v{fill:none;stroke:rgba(40,33,24,.3);stroke-width:.42}
+#dfly .w{fill:rgba(66,55,42,.16);stroke:rgba(40,33,24,.62);stroke-width:.7}
+#dfly .v{fill:none;stroke:rgba(40,33,24,.34);stroke-width:.42}
 #dfly .pt{fill:rgba(40,33,24,.55);stroke:none}
 #dfly .ab{fill:#241f19}
 #dfly .sg{fill:none;stroke:rgba(246,240,227,.18);stroke-width:.7}
@@ -2876,50 +2876,54 @@ html.ink #dflyLayer{display:block}
 #dfly .eye{fill:#3b3327}
 #dfly .gl{fill:rgba(246,240,227,.5)}
 </style>
-<div id="dflyLayer"><div id="dfly"><svg viewBox="0 0 140 96" aria-hidden="true">
-  <defs><clipPath id="wclip"><path d="M98.0,45.5 C72.8,16.9 53.7,2.4 46.0,6.0 C44.6,14.4 63.7,28.9 98.0,45.5 Z"/><path d="M94.0,47.5 C63.7,19.8 39.7,7.5 32.0,13.0 C31.3,22.4 54.5,36.4 94.0,47.5 Z"/></clipPath></defs>
+<div id="dflyLayer"><div id="dfly"><svg viewBox="0 0 190 150" aria-hidden="true">
+  <defs><clipPath id="wclip"><path d="M143.0,70.0 C156.4,42.2 163.8,7.2 160.4,0.1 C154.1,4.8 144.3,39.1 143.0,70.0 Z"/><path d="M136.0,73.0 C138.8,41.1 131.5,4.9 124.4,-0.1 C119.2,6.8 123.5,43.5 136.0,73.0 Z"/></clipPath></defs>
   <g class="wset">
-      <path class="w" d="M98.0,45.5 C72.8,16.9 53.7,2.4 46.0,6.0 C44.6,14.4 63.7,28.9 98.0,45.5 Z"/>
-      <path class="w" d="M94.0,47.5 C63.7,19.8 39.7,7.5 32.0,13.0 C31.3,22.4 54.5,36.4 94.0,47.5 Z"/>
+      <path class="w" d="M143.0,70.0 C156.4,42.2 163.8,7.2 160.4,0.1 C154.1,4.8 144.3,39.1 143.0,70.0 Z"/>
+      <path class="w" d="M136.0,73.0 C138.8,41.1 131.5,4.9 124.4,-0.1 C119.2,6.8 123.5,43.5 136.0,73.0 Z"/>
       <g clip-path="url(#wclip)">
-        <path class="v" d="M97,45 C73,19 56,7 47,7"/>
-        <path class="v" d="M93,47 C64,22 42,11 33,14"/>
-        <path class="v" d="M86,36 L74,46 M78,29 L64,41 M70,23 L54,35 M60,17 L45,28"/>
-        <path class="v" d="M84,38 L70,50 M76,31 L60,44 M67,24 L50,38 M57,18 L41,31"/>
+        <path class="v" d="M143,70 L160,0"/>
+        <path class="v" d="M136,73 L124,-0"/>
+        <path class="v" d="M146,57 L159,45 M141,44 L156,31 M135,31 L150,18 M129,18 L142,8"/>
+        <path class="v" d="M139,58 L127,41 M134,45 L121,27 M129,32 L116,15"/>
+        <path class="v" d="M148,64 L148,52 M144,52 L144,40 M140,40 L140,28 M136,28 L136,17"/>
       </g>
-      <ellipse class="pt" cx="51" cy="9" rx="4" ry="1.4" transform="rotate(-26 51 9)"/>
-      <ellipse class="pt" cx="38" cy="16" rx="4" ry="1.4" transform="rotate(-30 38 16)"/>
+      <ellipse class="pt" cx="158" cy="9" rx="4.6" ry="1.5" transform="rotate(-76 158 9)"/>
+      <ellipse class="pt" cx="126" cy="7" rx="4.6" ry="1.5" transform="rotate(-99 126 7)"/>
     </g>
-  <g transform="matrix(1,0,0,-1,0,96)">
+  <g transform="matrix(1,0,0,-1,0,150)">
   <g class="wset b">
-      <path class="w" d="M98.0,45.5 C72.8,16.9 53.7,2.4 46.0,6.0 C44.6,14.4 63.7,28.9 98.0,45.5 Z"/>
-      <path class="w" d="M94.0,47.5 C63.7,19.8 39.7,7.5 32.0,13.0 C31.3,22.4 54.5,36.4 94.0,47.5 Z"/>
+      <path class="w" d="M143.0,70.0 C156.4,42.2 163.8,7.2 160.4,0.1 C154.1,4.8 144.3,39.1 143.0,70.0 Z"/>
+      <path class="w" d="M136.0,73.0 C138.8,41.1 131.5,4.9 124.4,-0.1 C119.2,6.8 123.5,43.5 136.0,73.0 Z"/>
       <g clip-path="url(#wclip)">
-        <path class="v" d="M97,45 C73,19 56,7 47,7"/>
-        <path class="v" d="M93,47 C64,22 42,11 33,14"/>
-        <path class="v" d="M86,36 L74,46 M78,29 L64,41 M70,23 L54,35 M60,17 L45,28"/>
-        <path class="v" d="M84,38 L70,50 M76,31 L60,44 M67,24 L50,38 M57,18 L41,31"/>
+        <path class="v" d="M143,70 L160,0"/>
+        <path class="v" d="M136,73 L124,-0"/>
+        <path class="v" d="M146,57 L159,45 M141,44 L156,31 M135,31 L150,18 M129,18 L142,8"/>
+        <path class="v" d="M139,58 L127,41 M134,45 L121,27 M129,32 L116,15"/>
+        <path class="v" d="M148,64 L148,52 M144,52 L144,40 M140,40 L140,28 M136,28 L136,17"/>
       </g>
-      <ellipse class="pt" cx="51" cy="9" rx="4" ry="1.4" transform="rotate(-26 51 9)"/>
-      <ellipse class="pt" cx="38" cy="16" rx="4" ry="1.4" transform="rotate(-30 38 16)"/>
+      <ellipse class="pt" cx="158" cy="9" rx="4.6" ry="1.5" transform="rotate(-76 158 9)"/>
+      <ellipse class="pt" cx="126" cy="7" rx="4.6" ry="1.5" transform="rotate(-99 126 7)"/>
     </g>
   </g>
-  <path class="ab" d="M89,46.6 C72,44.6 46,45.2 22,48.2 C20.6,48.5 20.6,50.6 22,50.9 C46,53.6 72,53.4 89,51.6 Z"/>
-  <path class="sg" d="M82,45.4 L82,52.6 M74,45.2 L74,52.7 M66,45.1 L66,52.8 M58,45.2 L58,52.7 M50,45.5 L50,52.6 M42,45.9 L42,52.4 M34,46.4 L34,52 M27,47 L27,51.5"/>
-  <ellipse class="th" cx="96" cy="49" rx="10.5" ry="7.6" transform="rotate(-4 96 49)"/>
-  <circle class="hd" cx="108" cy="48" r="5.4"/>
-  <circle class="eye" cx="112.5" cy="44.4" r="5.6"/>
-  <circle class="eye" cx="112.5" cy="51.6" r="5.6"/>
-  <circle class="gl" cx="110.6" cy="42.6" r="1.4"/>
-  <circle class="gl" cx="110.6" cy="49.8" r="1.4"/>
+  <path class="ab" d="M22,74.2 C40,71.8 80,71.9 138,72.9 L138,77.1 C80,78.1 40,78.2 22,75.8 C20.4,75.6 20.4,74.4 22,74.2 Z"/>
+  <path class="sg" d="M130,72.1 L130,77.9 M120,71.9 L120,78.1 M110,71.8 L110,78.2 M100,71.8 L100,78.2 M90,71.9 L90,78.1 M80,72 L80,78 M70,72.3 L70,77.7 M60,72.6 L60,77.4 M50,73 L50,77 M40,73.4 L40,76.6 M31,73.8 L31,76.2"/>
+  <ellipse class="th" cx="147" cy="75" rx="12.5" ry="9.4" transform="rotate(-3 147 75)"/>
+  <circle class="hd" cx="163.5" cy="75" r="7.8"/>
+  <circle class="eye" cx="167" cy="70" r="6.4"/>
+  <circle class="eye" cx="167" cy="80" r="6.4"/>
+  <circle class="gl" cx="165" cy="68" r="1.5"/>
+  <circle class="gl" cx="165" cy="78" r="1.5"/>
 </svg></div></div>
 <script id="dfly20261212js">
 (function(){
-  var el=document.getElementById('dfly'); if(!el) return;
+  var el=document.getElementById('dfly'), layer=document.getElementById('dflyLayer');
+  if(!el||!layer) return;
   var R2D=180/Math.PI;
-  var S={mode:'perch',x:innerWidth*.748,y:innerHeight*.792,heading:-10,roll:0,speed:0,
-         tx:innerWidth*.748,ty:innerHeight*.792,seen:false,tl:null,t0:0,pendingAt:760,onDone:null};
-  var pending=null, bypass=false;
+  var S={mode:'perch',armed:false,x:innerWidth*.748,y:innerHeight*.792,
+         heading:-8,roll:0,speed:0,tx:innerWidth*.5,ty:innerHeight*.5,
+         tl:null,t0:0,openAt:0,onArrive:null,dropT:0};
+  var pending=null, intent=null, bypass=false, dot=null;
 
   function live(){return document.documentElement.classList.contains('ink') && innerWidth>900;}
   function isOpen(){return document.body.classList.contains('open');}
@@ -2927,28 +2931,36 @@ html.ink #dflyLayer{display:block}
   function angWrap(d){return ((d+540)%360)-180;}
   function angLerp(a,b,k){return a+angWrap(b-a)*k;}
 
-  function draw(){
-    var s=S.roll?Math.max(.72,1-Math.min(Math.abs(S.roll),1)*.16):1;
-    el.style.setProperty('--squash',s.toFixed(3));
-    var bob=(S.mode==='cursor'&&S.speed<1.2)?Math.sin(performance.now()/620)*1.7:0;
-    el.style.transform='translate3d('+S.x.toFixed(1)+'px,'+(S.y+bob).toFixed(1)+'px,0) rotate('+S.heading.toFixed(1)+'deg)';
-    var flap=S.mode==='perch'?'.42s':(S.speed>26?'.052s':'.075s');
-    el.style.setProperty('--flap',flap);
+  function setDot(show){
+    if(!dot){dot=document.createElement('div');
+      dot.style.cssText='position:absolute;width:6px;height:6px;border-radius:50%;background:rgba(40,33,24,.35);'+
+        'transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity .2s';
+      el.parentNode.appendChild(dot);}
+    dot.style.left=S.tx+'px'; dot.style.top=S.ty+'px';
+    dot.style.opacity=show?'1':'0';
   }
 
-  /* 一串点 → 带朝向的时间轴：朝向取每段切线，保证头永远朝前（不会倒着飞） */
-  function makeTL(pts,dur,done){
-    var n=pts.length-1,tl=[],prev=S.heading,i,ang;
+  function draw(now){
+    var bob=(S.mode==='cursor'&&S.speed<1.2)?Math.sin(now/620)*1.6:0;
+    var s=S.roll?Math.max(.74,1-Math.min(Math.abs(S.roll),1)*.15):1;
+    el.style.setProperty('--squash',s.toFixed(3));
+    el.style.transform='translate3d('+S.x.toFixed(1)+'px,'+(S.y+bob).toFixed(1)+'px,0) rotate('+S.heading.toFixed(1)+'deg)';
+    el.style.setProperty('--flap',S.mode==='cursor'?(S.speed>26?'.055s':'.08s'):
+      (S.mode==='perch'?'.46s':'.07s'));
+  }
+
+  /* 串点 → 带朝向的时间轴；朝向取切线，保证头朝前 */
+  function makeTL(pts,dur,onArrive){
+    var n=pts.length-1,tl=[],prev=S.heading,i;
     for(i=0;i<=n;i++){
       var a=pts[Math.max(0,i-1)], b=pts[Math.min(n,i+1)];
       var dx=b.x-a.x, dy=b.y-a.y;
-      ang=(Math.abs(dx)+Math.abs(dy)>.01)?Math.atan2(dy,dx)*R2D:prev;
-      prev=prev+angWrap(ang-prev); tl.push(prev);
+      var ang=(Math.abs(dx)+Math.abs(dy)>.01)?Math.atan2(dy,dx)*R2D:prev;
+      prev+=angWrap(ang-prev); tl.push(prev);
     }
-    /* 首尾各插一段缓冲，避免起手/收手跳变 */
     var out=[{t:0,x:pts[0].x,y:pts[0].y,h:S.heading}];
     for(i=0;i<=n;i++) out.push({t:(i/n)*dur,x:pts[i].x,y:pts[i].y,h:tl[i]});
-    S.tl=out; S.t0=performance.now(); S.mode='flight'; S.onDone=done||null;
+    S.tl=out; S.t0=performance.now(); S.mode='flight'; S.onArrive=onArrive||null;
   }
 
   function bez(p0,p1,p2,p3,n){
@@ -2958,134 +2970,159 @@ html.ink #dflyLayer{display:block}
               y:m*m*m*p0.y+3*m*m*t*p1.y+3*m*t*t*p2.y+t*t*t*p3.y});}
     return o;
   }
-  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+
+  /* 起飞：荷叶 → 指针；到位后转为“光标” */
+  function takeoff(){
+    if(S.mode!=='perch'||!live()) return;
+    var p=perch(), t={x:S.tx,y:S.ty};
+    var d=Math.hypot(t.x-p.x,t.y-p.y), dur=Math.max(300,Math.min(560,d*.55));
+    setDot(true);
+    makeTL(bez(p,{x:p.x,y:p.y-60},{x:t.x-40,y:t.y+50},{x:t.x,y:t.y},26),dur,function(){
+      S.armed=true; S.mode='cursor'; setDot(false);
+      if(intent){var it=intent;intent=null;runIntent(it);}
+    });
+  }
 
   function openPending(){
     if(!pending) return;
     var node=pending; pending=null;
-    try{
-      if(typeof openPanel==='function'){openPanel(node.dataset.p);}
-      else{bypass=true;node.click();}
-    }catch(e){bypass=true;node.click();}
+    try{ if(typeof openPanel==='function') openPanel(node.dataset.p); else {bypass=true;node.click();} }
+    catch(e){ bypass=true; node.click(); }
   }
 
-  /* 落到某个入口：短距离、先压一下再抬头，然后开面板 */
+  /* 光标模式点入口：短促下潜 → 落定 → 开面板 */
   function landOn(node){
     var r=node.getBoundingClientRect();
-    var tx=r.left+r.width*.5, ty=r.top-14;
-    var p={x:S.x,y:S.y};
-    var pts=bez(p,{x:p.x+(tx-p.x)*.4,y:p.y-40},{x:tx,y:ty-30},{x:tx,y:ty},18);
-    S.pendingAt=Math.min(700, 260+Math.hypot(tx-p.x,ty-p.y)*.6);
+    var tx=r.left+r.width*.5, ty=r.top-16, p={x:S.x,y:S.y};
+    var dur=Math.max(200,Math.min(430,Math.hypot(tx-p.x,ty-p.y)*.7));
+    S.openAt=dur*.82;
     pending=node;
-    makeTL(pts,S.pendingAt+120,null);
+    makeTL(bez(p,{x:p.x+(tx-p.x)*.35,y:p.y-30},{x:tx,y:ty-26},{x:tx,y:ty},16),dur,function(){ openPending(); });
   }
 
-  /* 点名字：从当前位置绕名字一圈，再回到手上 */
+  /* 点名字：绕一圈再回光标 */
   function orbitName(){
     var r=document.getElementById('name').getBoundingClientRect();
     var cx=r.left+r.width/2, cy=r.top+r.height/2;
-    var p={x:S.x,y:S.y};
-    var rx=r.width/2+18, ry=78, N=72, pts=[];
-    pts=bez(p,{x:p.x,y:p.y-60},{x:cx+rx,y:cy-ry},{x:cx+rx,y:cy},14);
+    var p={x:S.x,y:S.y}, rx=r.width/2+22, ry=82, N=72, pts=[];
+    pts=bez(p,{x:p.x,y:p.y-70},{x:cx+rx,y:cy-ry},{x:cx+rx,y:cy},14);
     for(var i=0;i<=N;i++){var th=-Math.PI*.5+Math.PI*2*(i/N);
       pts.push({x:cx+rx*Math.cos(th),y:cy+ry*Math.sin(th)});}
-    makeTL(pts,3400,null);
+    makeTL(pts,3400,function(){ S.mode=isOpen()?'onpanel':'cursor'; if(S.mode==='cursor'){S.tx=S.x;S.ty=S.y;} });
   }
 
-  function backToPerch(){
-    var p={x:S.x,y:S.y}, a=perch();
-    makeTL(bez(p,{x:p.x+50,y:p.y+30},{x:a.x-80,y:a.y-110},{x:a.x,y:a.y},22),1100,null);
+  /* 面板右上角栖位 */
+  function panelSpot(){
+    var p=document.querySelector('.panel.on'); if(!p) return null;
+    var r=p.getBoundingClientRect();
+    return {x:r.right-132,y:r.top+52};
+  }
+  function toPanelCorner(){
+    var t=panelSpot(); if(!t) return;
+    layer.style.zIndex='32';
+    var p={x:S.x,y:S.y};
+    makeTL(bez(p,{x:p.x+30,y:p.y-40},{x:t.x+40,y:t.y-30},{x:t.x,y:t.y},18),780,function(){ S.mode='onpanel'; });
+  }
+  function backToPointer(){
+    layer.style.zIndex='26';
+    var t={x:S.tx,y:S.ty}, p={x:S.x,y:S.y};
+    makeTL(bez(p,{x:p.x-30,y:p.y-20},{x:t.x+30,y:t.y+40},{x:t.x,y:t.y},18),520,function(){ S.mode='cursor'; S.armed=true; });
   }
 
-  /* ---- 主循环 ---- */
+  function runIntent(it){
+    if(it.type==='node'){ landOn(it.node); }
+    else if(it.type==='name'){ orbitName(); }
+  }
+
   function loop(now){
-    if(S.mode==='cursor' && !isOpen()){
+    if(S.mode==='cursor'&&!isOpen()){
       var dx=S.tx-S.x, dy=S.ty-S.y, sp=Math.hypot(dx,dy);
-      S.speed=sp;
-      S.x+=dx*.26; S.y+=dy*.26;
+      S.speed=sp; S.x+=dx*.26; S.y+=dy*.26;
       if(sp>1.2){
         var want=Math.atan2(dy,dx)*R2D, old=S.heading;
-        S.heading=angLerp(S.heading,want,.22);
+        S.heading=angLerp(S.heading,want,.24);
         S.roll=Math.max(-1,Math.min(1,(S.heading-old)/6));
       }else{ S.roll*=.9; }
     }else if(S.mode==='flight'){
       var t=now-S.t0, tl=S.tl, last=tl[tl.length-1];
-      if(t>=last.t){ t=last.t; S.x=last.x; S.y=last.y; S.heading=last.h;
-        if(pending && S.onDone){S.onDone();}
-        S.mode=isOpen()?'perch':'cursor';
-        if(S.mode==='cursor'){S.tx=S.x;S.ty=S.y;}
+      if(t>=last.t){
+        S.x=last.x;S.y=last.y;S.heading=last.h;
+        var cb=S.onArrive; S.onArrive=null;
+        if(S.mode==='flight') S.mode='cursor';
+        if(cb) cb();
       }else{
-        var i=1; while(i<tl.length && tl[i].t<t) i++;
+        var i=1; while(i<tl.length&&tl[i].t<t) i++;
         var a=tl[i-1], b=tl[i]||a, f=(t-a.t)/Math.max(1,(b.t-a.t));
         S.x=a.x+(b.x-a.x)*f; S.y=a.y+(b.y-a.y)*f;
-        S.heading=angLerp(S.heading,a.h+(b.h-a.h)*f,.45); if(S.heading>180)S.heading-=360; if(S.heading<-180)S.heading+=360;
+        S.heading=angLerp(S.heading,a.h+(b.h-a.h)*f,.5);
+        if(S.heading>180)S.heading-=360; if(S.heading<-180)S.heading+=360;
         S.roll=Math.max(-1,Math.min(1,angWrap(b.h-a.h)/8));
-        if(pending && t>=S.pendingAt) openPending();
+        if(pending&&t>=S.openAt) openPending();
       }
+    }else if(S.mode==='onpanel'){
+      var ps=panelSpot();
+      if(!ps){ S.mode='cursor'; }
+      else{ S.x+=(ps.x-S.x)*.12; S.y+=(ps.y-S.y)*.12; S.heading=angLerp(S.heading,-10,.08); S.roll*=.95; S.speed=0; }
     }else{ /* perch */
       var pp=perch();
       S.x+=(pp.x-S.x)*.07; S.y+=(pp.y-S.y)*.07;
-      S.heading=angLerp(S.heading,-10,.05); S.roll*=.95; S.speed=0;
+      S.heading=angLerp(S.heading,-8,.05); S.roll*=.95; S.speed=0;
     }
-    draw();
+    draw(now);
     requestAnimationFrame(loop);
   }
 
-  /* ---- 鼠标即蜻蜓 ---- */
+  /* ---- 事件 ---- */
   document.addEventListener('mousemove',function(e){
     if(!live()) return;
-    S.seen=true; S.tx=e.clientX; S.ty=e.clientY;
-    if(S.mode==='perch' && !isOpen()) S.mode='cursor';
-    if(S.mode==='cursor'){ /* 跟随由主循环做 */ }
+    S.tx=e.clientX; S.ty=e.clientY;
   },{passive:true});
 
-  /* 入口点击：先落定再开面板 */
+  /* 飞行中点击：记住意图，落定后执行 */
   document.addEventListener('click',function(e){
     var node=e.target.closest&&e.target.closest('.node');
-    if(!node) return;
+    var nm=e.target.closest&&e.target.closest('#name');
+    if(!node&&!nm) return;
     if(bypass){bypass=false;return;}
     if(!live()||isOpen()) return;
     e.preventDefault(); e.stopPropagation();
-    landOn(node);
+    if(S.mode!=='cursor'){ intent=node?{type:'node',node:node}:{type:'name'}; return; }
+    if(node) landOn(node); else orbitName();
   },true);
 
-  /* 点名字：绕一圈 */
-  var nm=document.getElementById('name');
-  if(nm){nm.addEventListener('click',function(e){
-    if(!live()||isOpen()) return;
-    e.stopPropagation(); orbitName();
-  });}
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ S.mode='perch'; S.armed=false; } });
 
-  /* 面板关掉 → 回莲叶；开面板时也回（蜻蜓不挡内容） */
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'){ S.mode='perch'; }
-  });
-  document.addEventListener('click',function(e){
-    if(e.target.closest&&e.target.closest('[data-close],.close,.back')) S.mode='perch';
-  },false);
-  var body=document.body;
   new MutationObserver(function(){
-    if(isOpen()){ S.mode='perch'; S.pendingAt=760; }
-  }).observe(body,{attributes:true,attributeFilter:['class']});
+    if(isOpen()){ toPanelCorner(); }
+    else if(S.mode==='onpanel'||S.mode==='perch'){ /* 关面板由 close 按钮触发回位 */ }
+  }).observe(document.body,{attributes:true,attributeFilter:['class']});
 
-  draw();
+  document.addEventListener('click',function(e){
+    if(e.target.closest&&e.target.closest('[data-close],.close,.back')){
+      setTimeout(function(){ if(!isOpen()) backToPointer(); },320);
+    }
+  },false);
+
+  draw(performance.now());
   requestAnimationFrame(loop);
 
-  /* 调试：定格飞行 / 指定指针位置（无头浏览器用） */
+  /* 若指针已在画面里，0.6s 后主动起飞 */
+  setTimeout(function(){ if(live()&&!isOpen()&&S.mode==='perch') takeoff(); },700);
+
   window.__dfly={
     seek:function(ms){
       if(!S.tl) return 'no timeline';
       var tl=S.tl,last=tl[tl.length-1]; ms=Math.max(0,Math.min(ms,last.t));
       var i=1; while(i<tl.length&&tl[i].t<ms)i++;
       var a=tl[i-1],b=tl[i]||a,f=(ms-a.t)/Math.max(1,(b.t-a.t));
-      S.x=a.x+(b.x-a.x)*f; S.y=a.y+(b.y-a.y)*f;
-      S.heading=a.h+(b.h-a.h)*f; draw();
-      if(pending&&ms>=S.pendingAt) openPending();
-      return JSON.stringify({t:ms,total:last.t,x:Math.round(S.x),y:Math.round(S.y),h:Math.round(S.heading)});
+      S.x=a.x+(b.x-a.x)*f; S.y=a.y+(b.y-a.y)*f; S.heading=a.h+(b.h-a.h)*f;
+      draw(performance.now());
+      if(pending&&ms>=S.openAt) openPending();
+      return JSON.stringify({t:ms,total:last.t,x:Math.round(S.x),y:Math.round(S.y)});
     },
-    pointer:function(x,y){S.tx=x;S.ty=y;S.seen=true;if(S.mode==='perch')S.mode='cursor';return 'ok';},
-    toPerch:function(){S.mode='perch';return 'ok';},
-    state:function(){return JSON.stringify({mode:S.mode,x:Math.round(S.x),y:Math.round(S.y),h:Math.round(S.heading),pending:!!pending});}
+    pointer:function(x,y){S.tx=x;S.ty=y;return 'ok';},
+    state:function(){return JSON.stringify({mode:S.mode,armed:S.armed,intent:!!intent,pending:!!pending,x:Math.round(S.x),y:Math.round(S.y)});},
+    takeoff:takeoff
   };
 })();
 </script>
