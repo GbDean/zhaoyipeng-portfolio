@@ -2845,4 +2845,150 @@ document.addEventListener('DOMContentLoaded', function(){
   html[class] #p-contact .cicon .cval{flex:0 1 auto !important;max-width:100% !important;margin-left:auto !important}
 }
 </style>
+<!-- dfly20261212 -->
+<style id="dfly20261212">
+#dflyLayer{position:fixed;inset:0;pointer-events:none;z-index:60;display:none}
+html.ink #dflyLayer{display:block}
+html.ink #dflyLayer #dfly{position:absolute;left:0;top:0;width:0;height:0;
+  transform:translate3d(0,0,0);will-change:transform;filter:drop-shadow(0 6px 10px rgba(40,32,22,.18))}
+#dfly svg{position:absolute;left:-52px;top:-37px;width:104px;height:74px;overflow:visible}
+#dfly .wing{transform-box:fill-box;transform-origin:88% 96%;
+  animation:dflyFlap var(--flap,.42s) ease-in-out infinite alternate}
+#dfly .wingb{transform-box:fill-box;transform-origin:92% 6%;
+  animation:dflyFlap2 var(--flap,.42s) ease-in-out infinite alternate}
+#dfly.fly{--flap:.11s}
+@keyframes dflyFlap{from{transform:scaleY(.34) rotate(-3deg)}to{transform:scaleY(1) rotate(3deg)}}
+@keyframes dflyFlap2{from{transform:scaleY(.34) rotate(3deg)}to{transform:scaleY(1) rotate(-3deg)}}
+@media (max-width:900px){html.ink #dflyLayer{display:none !important}}
+</style>
+<div id="dflyLayer"><div id="dfly"><svg viewBox="0 0 120 90" aria-hidden="true">
+  <g class="wing"><path d="M78 41 C70 14 44 2 30 10 C22 15 36 34 74 44 Z"
+     fill="rgba(58,48,36,.16)" stroke="rgba(40,33,24,.42)" stroke-width="1.1"/></g>
+  <g class="wingb"><path d="M78 49 C72 72 50 88 36 82 C28 78 42 60 74 47 Z"
+     fill="rgba(58,48,36,.14)" stroke="rgba(40,33,24,.38)" stroke-width="1.1"/></g>
+  <path d="M66 43 C52 41 34 44 22 50 L20 55 C34 49 52 47 66 48 Z" fill="#2b241b"/>
+  <ellipse cx="72" cy="45" rx="11" ry="8.5" fill="#2b241b"/>
+  <circle cx="84" cy="42" r="6.4" fill="#221c15"/>
+  <circle cx="80.5" cy="39.5" r="1.5" fill="rgba(246,240,227,.55)"/>
+</svg></div></div>
+<script id="dfly20261212js">
+(function(){
+  var el=document.getElementById('dfly'); if(!el) return;
+  function live(){return document.documentElement.classList.contains('ink') && !matchMedia('(max-width:900px)').matches;}
+  var W=function(){return innerWidth}, H=function(){return innerHeight};
+  var EASE=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+  var S={tl:[],t:0,start:0,playing:false,onDone:null,pos:null};
+
+  function perch(){return {x:W()*.748,y:H()*.792,rot:-10};}
+  function nameRect(){var e=document.getElementById('name');return e?e.getBoundingClientRect():null;}
+
+  function apply(p){S.pos=p;el.style.transform='translate3d('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px,0) rotate('+p.rot.toFixed(1)+'deg)';}
+  function bez(p0,p1,p2,p3,n){var o=[];for(var i=0;i<=n;i++){var t=i/n,m=1-t;
+    o.push({x:m*m*m*p0.x+3*m*m*t*p1.x+3*m*t*t*p2.x+t*t*t*p3.x,
+            y:m*m*m*p0.y+3*m*m*t*p1.y+3*m*t*t*p2.y+t*t*t*p3.y});}return o;}
+  function tlFrom(pts,dur,r0,r1){var tl=[],n=pts.length-1;
+    for(var i=0;i<=n;i++){var u=i/n,e=EASE(u),p=pts[i];
+      tl.push({t:u*dur,x:p.x,y:p.y,rot:r0+(r1-r0)*e});}return tl;}
+
+  function play(tl,done){
+    S.tl=tl;S.t=0;S.start=performance.now();S.playing=true;S.onDone=done;
+    el.classList.add('fly');apply(tl[0]);requestAnimationFrame(step);
+  }
+  function step(){
+    if(!S.playing)return;
+    S.t=performance.now()-S.start;if(pending&&S.t>=760)openPending();var tl=S.tl,last=tl[tl.length-1];
+    if(S.t>=last.t){apply(last);S.playing=false;el.classList.remove('fly');
+      var d=S.onDone;S.onDone=null;if(d)d();return;}
+    var i=1;while(i<tl.length&&tl[i].t<S.t)i++;
+    var a=tl[i-1],b=tl[i],f=(S.t-a.t)/Math.max(1,(b.t-a.t));
+    apply({x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,rot:a.rot+(b.rot-a.rot)*f});
+    requestAnimationFrame(step);
+  }
+  function from(){return S.pos||perch();}
+
+  /* 起飞：绕名字飞一圈，停在名字右上 */
+  function circleName(done){
+    var p=from(),r=nameRect();if(!r){done&&done();return;}
+    var cx=r.left+r.width/2, cy=r.top+r.height/2;
+    var up={x:p.x,y:p.y-70};
+    var pre={x:cx+r.width*.75,y:cy-150};
+    var seq=[tlFrom(bez(p,{x:p.x,y:p.y-40},{x:up.x+40,y:up.y-40},pre,20),700,p.rot,-24)];
+    /* 椭圆绕行 1.15 圈 */
+    var rx=r.width/2+18, ry=78, turns=1.0, N=72, pts=[];
+    for(var i=0;i<=N;i++){var th=-Math.PI*0.5+turns*Math.PI*2*(i/N);
+      pts.push({x:cx+rx*Math.cos(th),y:cy+ry*Math.sin(th)});}
+    seq.push(tlFrom(pts,3000,-24,6));
+    var end=pts[pts.length-1];
+    seq.push(tlFrom(bez(end,{x:end.x+60,y:end.y-20},{x:r.right+56,y:r.top-6},{x:r.right+44,y:r.top+10},16),600,6,0));
+    var all=[];var off=0;
+    seq.forEach(function(seg){seg.forEach(function(k){all.push({t:k.t+off,x:k.x,y:k.y,rot:k.rot});});off+=seg[seg.length-1].t+90;});
+    play(all,done);
+  }
+
+  /* 落到某个入口上 */
+  function landOn(node,done){
+    var nr=node.getBoundingClientRect(), p=from();
+    var tx=nr.left+nr.width*0.5+10, ty=nr.top-16;
+    var mid={x:(p.x+tx)/2,y:Math.min(p.y,ty)-90};
+    var pts=bez(p,{x:p.x+30,y:p.y-50},mid,{x:tx,y:ty-6},28);
+    var tl=tlFrom(pts,820,p.rot,0);
+    tl.push({t:900,x:tx,y:ty,rot:0});
+    play(tl,done);
+  }
+
+  function backToPerch(){
+    var p=from(), a=perch();
+    var pts=bez(p,{x:p.x+60,y:p.y+40},{x:a.x-90,y:a.y-120},{x:a.x,y:a.y},26);
+    var tl=tlFrom(pts,1100,p.rot,a.rot);
+    play(tl,null);
+  }
+
+  /* 拦截入口点击：先飞过去再开面板 */
+  var bypass=false, pending=null;
+  function openPending(){
+    if(!pending) return;
+    var node=pending, p=node.dataset.p; pending=null;
+    try{
+      if(typeof openPanel==='function'){openPanel(p);}
+      else{bypass=true;node.click();}
+    }catch(err){ bypass=true; node.click(); }
+  }
+  document.addEventListener('click',function(e){
+    var node=e.target.closest&&e.target.closest('.node');
+    if(!node) return;
+    if(!live()) return;
+    if(bypass){bypass=false;return;}
+    e.preventDefault();e.stopPropagation();
+    pending=node;
+    landOn(node);
+  },true);
+
+  /* 点名字：起飞绕一圈 */
+  var nm=document.getElementById('name');
+  if(nm){nm.addEventListener('click',function(e){if(!live())return;e.stopPropagation();circleName();});}
+
+  /* 面板关掉就飞回莲叶 */
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&live())setTimeout(backToPerch,320);});
+  document.addEventListener('click',function(e){
+    if(live()&&e.target.closest&&e.target.closest('[data-close],.close,.back'))setTimeout(backToPerch,320);
+  },false);
+
+  /* 落位 */
+  apply(perch());
+
+  /* 调试：定格到某毫秒 */
+  window.__dfly={seek:function(ms){if(!S.tl.length)return 'no timeline';
+      var tl=S.tl,last=tl[tl.length-1];ms=Math.max(0,Math.min(ms,last.t));
+      if(pending&&ms>=760)openPending();
+      var i=1;while(i<tl.length&&tl[i].t<ms)i++;var a=tl[i-1],b=tl[i]||a;
+      if(ms>=last.t-1){apply(last);S.playing=false;el.classList.remove('fly');
+        var d0=S.onDone;S.onDone=null;if(d0)setTimeout(d0,0);
+        return JSON.stringify({t:ms,total:last.t,done:true});}
+      var f=(ms-a.t)/Math.max(1,(b.t-a.t));apply({x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,rot:a.rot+(b.rot-a.rot)*f});
+      return JSON.stringify({t:ms,total:last.t,x:Math.round(S.pos.x),y:Math.round(S.pos.y)});},
+    perch:function(){play(tlFrom([perch()],1,0,perch().rot),null);apply(perch());return 'ok';},
+    circle:circleName, land:function(sel){var n=document.querySelector(sel);if(n)landOn(n);},
+    state:function(){return JSON.stringify({playing:S.playing,pos:S.pos,segs:S.tl.length});}};
+})();
+</script>
 </body></html>
