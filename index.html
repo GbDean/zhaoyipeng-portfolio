@@ -3033,6 +3033,19 @@ html.ink #dflyLayer{display:block}
     makeTL(bez(p,{x:p.x-30,y:p.y-20},{x:t.x+30,y:t.y+40},{x:t.x,y:t.y},18),520,function(){ S.mode='cursor'; S.armed=true; });
   }
 
+  function toPerch(){
+    layer.style.zIndex='26';
+    var a=perch(), p={x:S.x,y:S.y};
+    makeTL(bez(p,{x:p.x+40,y:p.y+30},{x:a.x-70,y:a.y-90},{x:a.x,y:a.y},22),900,function(){ S.mode='perch'; });
+  }
+  function toPointer(){
+    var t={x:S.tx,y:S.ty}, p={x:S.x,y:S.y};
+    setDot(true);
+    makeTL(bez(p,{x:p.x,y:p.y-50},{x:t.x-40,y:t.y+40},{x:t.x,y:t.y},22),620,function(){
+      S.mode='cursor'; S.armed=true; setDot(false);
+    });
+  }
+
   function runIntent(it){
     if(it.type==='node'){ landOn(it.node); }
     else if(it.type==='name'){ orbitName(); }
@@ -3041,6 +3054,7 @@ html.ink #dflyLayer{display:block}
   function loop(now){
     if(S.mode==='cursor'&&!isOpen()){
       var dx=S.tx-S.x, dy=S.ty-S.y, sp=Math.hypot(dx,dy);
+      if(sp>260 && S.armed){ toPointer(); return; }
       S.speed=sp; S.x+=dx*.26; S.y+=dy*.26;
       if(sp>1.2){
         var want=Math.atan2(dy,dx)*R2D, old=S.heading;
@@ -3078,11 +3092,14 @@ html.ink #dflyLayer{display:block}
 
   /* ---- 事件 ---- */
   var armAt=performance.now()+320, lastRetarget=0;
+  document.addEventListener('mouseleave',function(){
+    setTimeout(function(){ if(!isOpen()&&S.mode==='cursor') toPerch(); },800);
+  });
   document.addEventListener('mousemove',function(e){
     if(!live()) return;
     S.tx=e.clientX; S.ty=e.clientY;
     var now=performance.now();
-    if(S.mode==='perch' && !isOpen() && now>armAt){ takeoff(); return; }
+    if(S.mode==='perch' && !isOpen() && now>armAt && document.body.classList.contains('awake')){ takeoff(); return; }
     if(S.mode==='flight' && !S.armed && now-lastRetarget>130 && S.takeoffArrive){
       var d=Math.hypot(S.tx-S.x,S.ty-S.y);
       if(d>24){ lastRetarget=now;
@@ -3105,8 +3122,12 @@ html.ink #dflyLayer{display:block}
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ S.mode='perch'; S.armed=false; } });
 
   new MutationObserver(function(){
-    if(isOpen()){ toPanelCorner(); }
-    else if(S.mode==='onpanel'||S.mode==='perch'){ /* 关面板由 close 按钮触发回位 */ }
+    if(isOpen()){ toPanelCorner(); return; }
+    if(!document.body.classList.contains('awake')){
+      if(S.mode!=='perch' && S.mode!=='flight') toPerch();
+    }else if(S.mode==='perch'){
+      toPointer();
+    }
   }).observe(document.body,{attributes:true,attributeFilter:['class']});
 
   document.addEventListener('click',function(e){
@@ -3200,4 +3221,14 @@ html.ink #dfly .wg.hw{animation-delay:calc(var(--flap,.09s) * -.55) !important}
     .observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 })();
 </script>
+<!-- fix20261213c -->
+<style id="fix20261213c">
+html.tech #name, html.tech .core h1{
+  font-family:"KaiTi","STKaiti","Kaiti SC",serif !important;
+  letter-spacing:.10em !important; text-indent:.10em !important; font-weight:400 !important;
+}
+html.tech .core .role, html.tech .core .hint{
+  font-family:"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif !important;
+}
+</style>
 </body></html>
