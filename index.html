@@ -3163,7 +3163,11 @@ html.ink #dfly .wg.hw{animation-delay:calc(var(--flap,.09s) * -.55) !important}
 <script id="inkfit20261213">
 (function(){
   function fit(){
-    if(!document.documentElement.classList.contains('ink')) return;
+    if(!document.documentElement.classList.contains('ink')){
+      ['n1','n2','n3','n4'].forEach(function(k){var el=document.querySelector('.node.'+k); if(el) ['position','left','top','right','bottom','inset','transform','text-align'].forEach(function(p){el.style.removeProperty(p)});});
+      document.querySelectorAll('.node .k,.node .idx,.node .v').forEach(function(e){e.style.removeProperty('font-size')});
+      return;
+    }
     if(innerWidth<=900||innerHeight<520) return;
     var name=document.getElementById('name'); if(!name) return;
     var n=name.getBoundingClientRect();
@@ -3192,6 +3196,8 @@ html.ink #dfly .wg.hw{animation-delay:calc(var(--flap,.09s) * -.55) !important}
   window.addEventListener('load',function(){setTimeout(fit,80)});
   window.addEventListener('resize',function(){setTimeout(fit,120)});
   window.__inkfit=fit;
+  new MutationObserver(function(){ setTimeout(fit,30); })
+    .observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 })();
 </script>
 </body></html>
