@@ -3249,4 +3249,32 @@ html.tech .node .k{font-size:19px !important}
 html.tech .node .idx{font-size:11px !important}
 html.tech .node .v{font-size:12px !important}
 </style>
+<!-- fix20261213h -->
+<style id="fix20261213h">
+@media (min-width:901px){
+  html.ink #p-pack .pbody{overflow:hidden !important;min-height:auto !important}
+  html.ink #p-pack .flow{
+    display:block !important;height:auto !important;max-height:68vh !important;
+    overflow-y:auto !important;overflow-x:hidden !important;
+    perspective:none !important;transform-style:flat !important;padding-right:8px !important
+  }
+  html.ink #p-pack .flow .fc{
+    position:relative !important;left:auto !important;top:auto !important;
+    transform:none !important;filter:none !important;opacity:1 !important;z-index:auto !important;
+    width:100% !important;height:auto !important;margin:0 0 18px !important;display:block !important;
+    cursor:zoom-in
+  }
+  html.ink #p-pack .flow .fc img{
+    width:100% !important;height:auto !important;max-height:none !important;
+    object-fit:contain !important;border-radius:10px !important
+  }
+  html.ink #p-pack .flow .cap{
+    opacity:1 !important;position:static !important;transform:none !important;
+    font-size:13px !important;margin:8px 0 0 !important
+  }
+  html.ink #p-pack .count, html.ink #p-pack .arrow{display:none !important}
+  html.ink #p-pack .flow::-webkit-scrollbar{width:8px}
+  html.ink #p-pack .flow::-webkit-scrollbar-thumb{background:rgba(120,96,56,.3);border-radius:8px}
+}
+</style>
 </body></html>
