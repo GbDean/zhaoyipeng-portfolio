@@ -3191,8 +3191,11 @@ html.ink #dfly .wg.hw{animation-delay:calc(var(--flap,.09s) * -.55) !important}
 (function(){
   function fit(){
     if(!document.documentElement.classList.contains('ink')){
-      ['n1','n2','n3','n4'].forEach(function(k){var el=document.querySelector('.node.'+k); if(el) ['position','left','top','right','bottom','inset','transform','text-align'].forEach(function(p){el.style.removeProperty(p)});});
-      document.querySelectorAll('.node .k,.node .idx,.node .v').forEach(function(e){e.style.removeProperty('font-size')});
+      /* 桌面上清掉水墨版写过的内联定位；**手机上不要清**——那会把 mobpos20261212 设的移动端布局一起擦掉 */
+      if(innerWidth>900){
+        ['n1','n2','n3','n4'].forEach(function(k){var el=document.querySelector('.node.'+k); if(el) ['position','left','top','right','bottom','inset','transform','text-align'].forEach(function(p){el.style.removeProperty(p)});});
+        document.querySelectorAll('.node .k,.node .idx,.node .v').forEach(function(e){e.style.removeProperty('font-size')});
+      }
       return;
     }
     if(innerWidth<=900||innerHeight<520) return;
@@ -3239,9 +3242,9 @@ html.tech .core .role, html.tech .core .hint{
 </style>
 <!-- fix20261213f -->
 <style id="fix20261213f">
-/* ① 悬停/点击不再跳：base 与 hover 用同一个 transform（保住各自的 -50% 居中） */
-/* 注意：页面在 body.awake 时有一段 (0,3,2) 的 transform:translate(var(--tx,0),var(--ty,0))，
-   会把这里的 -50% 居中顶掉（这就是“点一下四个入口往右跳”的真因）。所以 awake 状态也要写进来。 */
+/* ① 悬停/点击不再跳：base 与 hover 用同一个 transform（保住各自的 -50% 居中）
+   注意：这四条 **只在桌面生效**——手机上它们会把移动端布局顶掉（入口飞出屏幕），见文件末尾 fix20261212m */
+@media (min-width:901px){
 html.tech .node.n1, html.tech .node.n1:hover,
 html.tech body.awake .node.n1, html.tech body.awake .node.n1:hover{transform:translate(-50%, 50px) !important}
 html.tech .node.n4, html.tech .node.n4:hover,
@@ -3250,6 +3253,7 @@ html.tech .node.n3, html.tech .node.n3:hover,
 html.tech body.awake .node.n3, html.tech body.awake .node.n3:hover{transform:translate(40px, -50%) !important}
 html.tech .node.n2, html.tech .node.n2:hover,
 html.tech body.awake .node.n2, html.tech body.awake .node.n2:hover{transform:translate(-40px, -50%) !important}
+}
 /* ② 字号 +10% 左右 */
 html.tech .node .k{font-size:19px !important}
 html.tech .node .idx{font-size:11px !important}
@@ -3318,6 +3322,85 @@ html .node .idx{transition:color .25s ease !important}
   },true);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') hide(); });
   window.__nodes={show:show,hide:hide};
+})();
+</script>
+<!-- fix20261212m -->
+<style id="fix20261212m">
+/* 手机上四个入口统一成 2×2：上=作品、下=简介、左中=包装、右中=联系。
+   起因：桌面那套 transform（内收 40px / -50% 居中）在窄屏会把入口推出画面，
+   而移动端又有 left+right 同时生效，把节点撑成整行宽、文字跑到屏幕外。 */
+@media (max-width:900px){
+  html .node{
+    transform:none !important;
+    width:auto !important; max-width:44vw !important; min-width:0 !important;
+    left:auto !important; right:auto !important; top:auto !important; bottom:auto !important;
+    transition:opacity .32s ease !important;
+  }
+  html .node .k{font-size:19px !important; line-height:1.2 !important}
+  html .node .v{font-size:9.5px !important; letter-spacing:.06em !important; max-width:44vw !important}
+
+  /* 作品（上） */
+  html .node.n1{top:9% !important; left:50% !important; transform:translateX(-50%) !important; text-align:center !important}
+  /* 简介（下） */
+  html .node.n4{bottom:9% !important; left:50% !important; transform:translateX(-50%) !important; text-align:center !important}
+  /* 包装（左中） */
+  html .node.n2{top:50% !important; transform:translateY(-50%) !important; left:5vw !important; text-align:left !important}
+  /* 联系（右中） */
+  html .node.n3{top:50% !important; transform:translateY(-50%) !important; right:5vw !important; text-align:right !important}
+
+  /* n2/n3 的装饰横线在窄屏会顶到字，干脆不要 */
+  html .node.n2:before, html .node.n3:before{display:none !important}
+}
+</style>
+
+<script id="mobpos20261212">
+(function(){
+  var KEYS=['n1','n2','n3','n4'], PROPS=['inset','left','right','top','bottom','transform','width','max-width','text-align'];
+  var saved={};
+  function W(){ return window.innerWidth || document.documentElement.clientWidth; }
+  function mem(el,k){
+    if(saved[k]) return;
+    var o={}; PROPS.forEach(function(p){ o[p]=[el.style.getPropertyValue(p), el.style.getPropertyPriority(p)]; });
+    saved[k]=o;
+  }
+  function put(el,geom){
+    if(!el) return;
+    el.style.setProperty('inset','auto','important');
+    ['left','right','top','bottom'].forEach(function(k){ el.style.setProperty(k, geom[k]||'auto','important'); });
+    el.style.setProperty('transform', geom.tf||'none','important');
+    el.style.setProperty('width','auto','important');
+    el.style.setProperty('max-width','46vw','important');
+    el.style.setProperty('text-align', geom.ta||'center','important');
+  }
+  function layout(){
+    var mobile = W()<=900;
+    KEYS.forEach(function(k){
+      var el=document.querySelector('.node.'+k); if(!el) return;
+      mem(el,k);
+      if(!mobile){                       /* 桌面：把这几个属性还回原来的内联值 */
+        PROPS.forEach(function(p){ var v=saved[k][p];
+          if(v[0]) el.style.setProperty(p, v[0], v[1]); else el.style.removeProperty(p); });
+        return;
+      }
+      if(k==='n1') put(el,{top:'9%',  left:'50%',  tf:'translateX(-50%)'});
+      if(k==='n4') put(el,{bottom:'9%',left:'50%', tf:'translateX(-50%)'});
+      if(k==='n2') put(el,{top:'50%', left:'5vw',  tf:'translateY(-50%)', ta:'left'});
+      if(k==='n3') put(el,{top:'50%', right:'5vw', tf:'translateY(-50%)', ta:'right'});
+    });
+  }
+  function boot(){
+    layout();
+    var t=null;
+    addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(layout,120); },{passive:true});
+    addEventListener('orientationchange',function(){ setTimeout(layout,220); },{passive:true});
+    /* 切主题、点名字都会重排：晚一拍再校正一次 */
+    document.addEventListener('click',function(e){
+      if(e.target.closest && (e.target.closest('#name')||e.target.closest('.node')||e.target.closest('#theme')||e.target.closest('.swap')))
+        setTimeout(layout,60);
+    },true);
+    setTimeout(layout,400); setTimeout(layout,1200);
+  }
+  if(document.readyState==='loading') addEventListener('DOMContentLoaded',boot); else boot();
 })();
 </script>
 </body></html>
