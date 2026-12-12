@@ -3337,7 +3337,11 @@ html .node .idx{transition:color .25s ease !important}
     transition:opacity .32s ease !important;
   }
   html .node .k{font-size:19px !important; line-height:1.2 !important}
-  html .node .v{font-size:9.5px !important; letter-spacing:.06em !important; max-width:44vw !important}
+  html .node .v{font-size:10px !important; letter-spacing:.05em !important; max-width:44vw !important}
+  /* 暗底上小字太虚，手机上提一档亮度与描边 */
+  html.tech .node .v{color:rgba(255,255,255,.86) !important; text-shadow:0 1px 8px rgba(0,0,0,.9) !important}
+  html.tech .node .idx{color:rgba(255,255,255,.72) !important}
+  html.ink .node .v{color:#5f5648 !important}
 
   /* 作品（上） */
   html .node.n1{top:9% !important; left:50% !important; transform:translateX(-50%) !important; text-align:center !important}
@@ -3355,50 +3359,85 @@ html .node .idx{transition:color .25s ease !important}
 
 <script id="mobpos20261212">
 (function(){
-  var KEYS=['n1','n2','n3','n4'], PROPS=['inset','left','right','top','bottom','transform','width','max-width','text-align'];
-  var saved={};
+  var PROPS=['inset','left','right','top','bottom','transform','width','max-width','text-align'];
+  var saved={}, savedCore=null, coreObs=null;
   function W(){ return window.innerWidth || document.documentElement.clientWidth; }
   function mem(el,k){
     if(saved[k]) return;
     var o={}; PROPS.forEach(function(p){ o[p]=[el.style.getPropertyValue(p), el.style.getPropertyPriority(p)]; });
     saved[k]=o;
   }
-  function put(el,geom){
-    if(!el) return;
-    el.style.setProperty('inset','auto','important');
-    ['left','right','top','bottom'].forEach(function(k){ el.style.setProperty(k, geom[k]||'auto','important'); });
-    el.style.setProperty('transform', geom.tf||'none','important');
-    el.style.setProperty('width','auto','important');
-    el.style.setProperty('max-width','46vw','important');
-    el.style.setProperty('text-align', geom.ta||'center','important');
+  function restore(el,k){
+    PROPS.forEach(function(p){ var v=saved[k][p];
+      if(v && v[0]) el.style.setProperty(p, v[0], v[1]); else el.style.removeProperty(p); });
+  }
+  function set(el,map){
+    Object.keys(map).forEach(function(p){ el.style.setProperty(p, map[p], 'important'); });
   }
   function layout(){
     var mobile = W()<=900;
-    KEYS.forEach(function(k){
-      var el=document.querySelector('.node.'+k); if(!el) return;
-      mem(el,k);
-      if(!mobile){                       /* 桌面：把这几个属性还回原来的内联值 */
-        PROPS.forEach(function(p){ var v=saved[k][p];
-          if(v[0]) el.style.setProperty(p, v[0], v[1]); else el.style.removeProperty(p); });
-        return;
+    var core=document.querySelector('.core'), name=document.getElementById('name');
+    var KEYS=['n1','n2','n3','n4'];
+
+    if(!mobile){
+      if(core){
+        if(!savedCore){ savedCore={}; PROPS.forEach(function(p){ savedCore[p]=[core.style.getPropertyValue(p), core.style.getPropertyPriority(p)]; }); }
+        PROPS.forEach(function(p){ var v=savedCore[p]; if(v&&v[0]) core.style.setProperty(p,v[0],v[1]); else core.style.removeProperty(p); });
       }
-      if(k==='n1') put(el,{top:'9%',  left:'50%',  tf:'translateX(-50%)'});
-      if(k==='n4') put(el,{bottom:'9%',left:'50%', tf:'translateX(-50%)'});
-      if(k==='n2') put(el,{top:'50%', left:'5vw',  tf:'translateY(-50%)', ta:'left'});
-      if(k==='n3') put(el,{top:'50%', right:'5vw', tf:'translateY(-50%)', ta:'right'});
+      KEYS.forEach(function(k){ var el=document.querySelector('.node.'+k); if(el){ mem(el,k); restore(el,k); } });
+      return;
+    }
+
+    /* ① 名字居中（页面的移动端规则把它顶到 20%，这里强制回到画面正中） */
+    if(core){
+      if(!savedCore){ savedCore={}; PROPS.forEach(function(p){ savedCore[p]=[core.style.getPropertyValue(p), core.style.getPropertyPriority(p)]; }); }
+      /* 页面自己会把 top 写成 px（大约 1/3 高处），所以这里写 px + 盯住 style，改了再写回来 */
+      set(core,{ top:Math.round(innerHeight/2)+'px', bottom:'auto', left:'50%', right:'auto',
+                 transform:'translate(-50%,-50%)', width:'auto', 'max-width':'92vw', 'text-align':'center' });
+      if(!coreObs){
+        coreObs=new MutationObserver(function(){
+          if(W()>900) return;
+          var c=document.querySelector('.core'); if(!c) return;
+          var want=Math.round(innerHeight/2)+'px';
+          if(c.style.top!==want){ c.style.setProperty('top',want,'important'); requestAnimationFrame(placeNodes); }
+        });
+        coreObs.observe(core,{attributes:true,attributeFilter:['style']});
+      }
+    }
+
+    if(core && core.getBoundingClientRect) core.getBoundingClientRect();   /* 强制回流，名字的新位置才读得到 */
+    placeNodes();
+  }
+
+  function placeNodes(){
+    if(W()>900) return;
+    var name=document.getElementById('name');
+    var nr = name ? name.getBoundingClientRect() : null;
+    if(!nr) return;
+    var cx = nr.left + nr.width/2, cy = nr.top + nr.height/2;
+    ['n1','n2','n3','n4'].forEach(function(k){
+      var el=document.querySelector('.node.'+k); if(!el) return; mem(el,k);
+      el.style.setProperty('inset','auto','important');
+      el.style.setProperty('width','auto','important');
+      el.style.setProperty('max-width','46vw','important');
+      if(k==='n1') set(el,{ left:Math.round(cx)+'px', top:Math.round(nr.top-140)+'px', transform:'translateX(-50%)', 'text-align':'center' });
+      if(k==='n4') set(el,{ left:Math.round(cx)+'px', top:Math.round(nr.bottom+38)+'px', transform:'translateX(-50%)', 'text-align':'center' });
+      if(k==='n2') set(el,{ left:'5vw', top:Math.round(cy+nr.height*0.14)+'px', transform:'translateY(-50%)', 'text-align':'left' });
+      if(k==='n3') set(el,{ right:'5vw', top:Math.round(cy+nr.height*0.14)+'px', transform:'translateY(-50%)', 'text-align':'right' });
     });
   }
   function boot(){
     layout();
+    requestAnimationFrame(layout);
+    [120,400,900,1600].forEach(function(ms){ setTimeout(layout,ms); });
     var t=null;
     addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(layout,120); },{passive:true});
-    addEventListener('orientationchange',function(){ setTimeout(layout,220); },{passive:true});
-    /* 切主题、点名字都会重排：晚一拍再校正一次 */
+    addEventListener('orientationchange',function(){ setTimeout(layout,240); },{passive:true});
     document.addEventListener('click',function(e){
       if(e.target.closest && (e.target.closest('#name')||e.target.closest('.node')||e.target.closest('#theme')||e.target.closest('.swap')))
-        setTimeout(layout,60);
+        setTimeout(layout,80);
     },true);
-    setTimeout(layout,400); setTimeout(layout,1200);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(layout,80); });
   }
   if(document.readyState==='loading') addEventListener('DOMContentLoaded',boot); else boot();
 })();
