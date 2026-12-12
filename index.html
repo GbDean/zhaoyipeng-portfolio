@@ -3352,8 +3352,14 @@ html .node .idx{transition:color .25s ease !important}
   /* 联系（右中） */
   html .node.n3{top:50% !important; transform:translateY(-50%) !important; right:5vw !important; text-align:right !important}
 
-  /* n2/n3 的装饰横线在窄屏会顶到字，干脆不要 */
-  html .node.n2:before, html .node.n3:before{display:none !important}
+  /* 装饰横线在窄屏全部不要：它们是装饰，会和字抢地方 */
+  html .node:before{display:none !important}
+
+  html .node .k{font-size:19px !important; line-height:1.2 !important}
+  html .node .idx{font-size:9.5px !important; letter-spacing:.12em !important; opacity:.9 !important}
+  html .node .v{font-size:10px !important; letter-spacing:.05em !important; max-width:40vw !important}
+  html .node.n1, html .node.n2{text-align:left !important}
+  html .node.n3, html .node.n4{text-align:right !important}
 }
 </style>
 
@@ -3392,13 +3398,13 @@ html .node .idx{transition:color .25s ease !important}
     if(core){
       if(!savedCore){ savedCore={}; PROPS.forEach(function(p){ savedCore[p]=[core.style.getPropertyValue(p), core.style.getPropertyPriority(p)]; }); }
       /* 页面自己会把 top 写成 px（大约 1/3 高处），所以这里写 px + 盯住 style，改了再写回来 */
-      set(core,{ top:Math.round(innerHeight/2)+'px', bottom:'auto', left:'50%', right:'auto',
+      set(core,{ top:Math.round(innerHeight*0.47)+'px', bottom:'auto', left:'50%', right:'auto',
                  transform:'translate(-50%,-50%)', width:'auto', 'max-width':'92vw', 'text-align':'center' });
       if(!coreObs){
         coreObs=new MutationObserver(function(){
           if(W()>900) return;
           var c=document.querySelector('.core'); if(!c) return;
-          var want=Math.round(innerHeight/2)+'px';
+          var want=Math.round(innerHeight*0.47)+'px';
           if(c.style.top!==want){ c.style.setProperty('top',want,'important'); requestAnimationFrame(placeNodes); }
         });
         coreObs.observe(core,{attributes:true,attributeFilter:['style']});
@@ -3420,10 +3426,12 @@ html .node .idx{transition:color .25s ease !important}
       el.style.setProperty('inset','auto','important');
       el.style.setProperty('width','auto','important');
       el.style.setProperty('max-width','46vw','important');
-      if(k==='n1') set(el,{ left:Math.round(cx)+'px', top:Math.round(nr.top-140)+'px', transform:'translateX(-50%)', 'text-align':'center' });
-      if(k==='n4') set(el,{ left:Math.round(cx)+'px', top:Math.round(nr.bottom+38)+'px', transform:'translateX(-50%)', 'text-align':'center' });
-      if(k==='n2') set(el,{ left:'5vw', top:Math.round(cy+nr.height*0.14)+'px', transform:'translateY(-50%)', 'text-align':'left' });
-      if(k==='n3') set(el,{ right:'5vw', top:Math.round(cy+nr.height*0.14)+'px', transform:'translateY(-50%)', 'text-align':'right' });
+      /* 四角：上排 作品(左) / 简介(右)，下排 包装(左) / 联系(右)，名字居中 */
+      var topY = Math.round(innerHeight*0.24), botY = Math.round(innerHeight*0.68);
+      if(k==='n1') set(el,{ left:'7vw', right:'auto', top:topY+'px', bottom:'auto', transform:'none', 'text-align':'left' });
+      if(k==='n4') set(el,{ right:'7vw', left:'auto', top:topY+'px', bottom:'auto', transform:'none', 'text-align':'right' });
+      if(k==='n2') set(el,{ left:'7vw', right:'auto', top:botY+'px', bottom:'auto', transform:'none', 'text-align':'left' });
+      if(k==='n3') set(el,{ right:'7vw', left:'auto', top:botY+'px', bottom:'auto', transform:'none', 'text-align':'right' });
     });
   }
   function boot(){
